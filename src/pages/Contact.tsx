@@ -1,0 +1,334 @@
+import { useState } from 'react';
+import { useForm } from 'react-hook-form';
+import { zodResolver } from '@hookform/resolvers/zod';
+import { z } from 'zod';
+import { motion } from 'framer-motion';
+import { Mail, Phone, MapPin, Send, MessageCircle } from 'lucide-react';
+import { supabase } from '../lib/supabase';
+import { generateWhatsAppLink } from '../lib/utils';
+
+const contactSchema = z.object({
+  name: z.string().min(2, 'Name must be at least 2 characters'),
+  email: z.string().email('Invalid email address'),
+  phone: z.string().min(10, 'Phone number must be at least 10 digits'),
+  organization: z.string().optional(),
+  need: z.string().min(10, 'Please describe your need in at least 10 characters'),
+  budget: z.string().optional(),
+  source: z.enum(['contact', 'quote', 'training', 'service', 'offer']),
+});
+
+type ContactFormData = z.infer<typeof contactSchema>;
+
+export function Contact() {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    reset,
+  } = useForm<ContactFormData>({
+    resolver: zodResolver(contactSchema),
+    defaultValues: {
+      source: 'contact',
+    },
+  });
+
+  const onSubmit = async (data: ContactFormData) => {
+    setIsSubmitting(true);
+    setSubmitError(null);
+
+    try {
+      const { error } = await supabase.from('leads').insert([
+        {
+          name: data.name,
+          email: data.email,
+          phone: data.phone,
+          organization: data.organization || null,
+          need: data.need,
+          budget: data.budget || null,
+          source: data.source,
+          status: 'new',
+        },
+      ]);
+
+      if (error) throw error;
+
+      setSubmitSuccess(true);
+      reset();
+
+      setTimeout(() => {
+        setSubmitSuccess(false);
+      }, 5000);
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      setSubmitError('Une erreur est survenue. Veuillez réessayer ou nous contacter directement.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const whatsappMessage = "Bonjour, j'aimerais discuter d'un projet avec G-Stat Lab.";
+
+  return (
+    <div className="pt-20">
+      <section className="section-padding bg-gradient-to-br from-slate-50 to-white">
+        <div className="container-custom">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="max-w-4xl mx-auto text-center"
+          >
+            <h1 className="text-5xl md:text-6xl font-bold mb-8">
+              Concevons <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-teal">votre système</span>
+            </h1>
+            <p className="text-xl text-slate-600 leading-relaxed">
+              Réservez une consultation. Discutez de votre défi décisionnel. Obtenez une solution conçue pour votre contexte.
+            </p>
+          </motion.div>
+        </div>
+      </section>
+
+      <section className="section-padding">
+        <div className="container-custom">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
+            <div>
+              <h2 className="text-3xl font-bold mb-8">Informations de Contact</h2>
+
+              <div className="space-y-6 mb-12">
+                <div className="flex items-start space-x-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-primary to-teal rounded-lg flex items-center justify-center flex-shrink-0">
+                    <MapPin size={24} className="text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg mb-1">Localisation</h3>
+                    <p className="text-slate-600">Kinshasa, République Démocratique du Congo</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-primary to-teal rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Phone size={24} className="text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg mb-1">Téléphone</h3>
+                    <a href="tel:+243991736654" className="text-slate-600 hover:text-primary transition-colors">
+                      +243 991 736 654
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-4">
+                  <div className="w-12 h-12 bg-gradient-to-br from-primary to-teal rounded-lg flex items-center justify-center flex-shrink-0">
+                    <Mail size={24} className="text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg mb-1">Email</h3>
+                    <a href="mailto:contact@gstatlab.com" className="text-slate-600 hover:text-primary transition-colors">
+                      contact@gstatlab.com
+                    </a>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-4">
+                  <div className="w-12 h-12 bg-green-500 rounded-lg flex items-center justify-center flex-shrink-0">
+                    <MessageCircle size={24} className="text-white" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-lg mb-1">WhatsApp</h3>
+                    <a
+                      href={generateWhatsAppLink(whatsappMessage)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-600 hover:text-green-600 transition-colors"
+                    >
+                      Discutez avec nous sur WhatsApp
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              <div className="card p-8 bg-gradient-to-br from-primary to-teal text-white">
+                <h3 className="text-2xl font-bold mb-4">Heures d'Ouverture</h3>
+                <div className="space-y-2">
+                  <p>Lundi - Vendredi : 8h00 - 17h00</p>
+                  <p>Samedi : 9h00 - 13h00</p>
+                  <p>Dimanche : Fermé</p>
+                </div>
+                <div className="mt-6 pt-6 border-t border-white/20">
+                  <p className="text-sm text-white/90">
+                    Temps de réponse : Sous 24 heures les jours ouvrables
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div className="card p-8">
+                <h2 className="text-3xl font-bold mb-6">Envoyez-nous un message</h2>
+
+                {submitSuccess && (
+                  <div className="bg-green-50 border border-green-200 text-green-800 px-6 py-4 rounded-lg mb-6">
+                    <p className="font-semibold">Message envoyé avec succès !</p>
+                    <p className="text-sm mt-1">Nous vous répondrons sous 24 heures.</p>
+                  </div>
+                )}
+
+                {submitError && (
+                  <div className="bg-red-50 border border-red-200 text-red-800 px-6 py-4 rounded-lg mb-6">
+                    <p className="font-semibold">Erreur</p>
+                    <p className="text-sm mt-1">{submitError}</p>
+                  </div>
+                )}
+
+                <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                  <div>
+                    <label htmlFor="name" className="block text-sm font-semibold text-slate-700 mb-2">
+                      Nom complet *
+                    </label>
+                    <input
+                      {...register('name')}
+                      type="text"
+                      id="name"
+                      className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                      placeholder="Jean Dupont"
+                    />
+                    {errors.name && (
+                      <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="email" className="block text-sm font-semibold text-slate-700 mb-2">
+                        Email *
+                      </label>
+                      <input
+                        {...register('email')}
+                        type="email"
+                        id="email"
+                        className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                        placeholder="jean@exemple.com"
+                      />
+                      {errors.email && (
+                        <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
+                      )}
+                    </div>
+
+                    <div>
+                      <label htmlFor="phone" className="block text-sm font-semibold text-slate-700 mb-2">
+                        Téléphone *
+                      </label>
+                      <input
+                        {...register('phone')}
+                        type="tel"
+                        id="phone"
+                        className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                        placeholder="+243 900 000 000"
+                      />
+                      {errors.phone && (
+                        <p className="mt-1 text-sm text-red-600">{errors.phone.message}</p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                      <label htmlFor="organization" className="block text-sm font-semibold text-slate-700 mb-2">
+                        Organisation
+                      </label>
+                      <input
+                        {...register('organization')}
+                        type="text"
+                        id="organization"
+                        className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                        placeholder="Votre organisation"
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="budget" className="block text-sm font-semibold text-slate-700 mb-2">
+                        Fourchette budgétaire
+                      </label>
+                      <select
+                        {...register('budget')}
+                        id="budget"
+                        className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all"
+                      >
+                        <option value="">Sélectionner le budget</option>
+                        <option value="< 5 000 $">Moins de 5 000 $</option>
+                        <option value="5 000 $ - 10 000 $">5 000 $ - 10 000 $</option>
+                        <option value="10 000 $ - 25 000 $">10 000 $ - 25 000 $</option>
+                        <option value="25 000 $ - 50 000 $">25 000 $ - 50 000 $</option>
+                        <option value="> 50 000 $">Plus de 50 000 $</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div>
+                    <label htmlFor="need" className="block text-sm font-semibold text-slate-700 mb-2">
+                      Décrivez votre besoin *
+                    </label>
+                    <textarea
+                      {...register('need')}
+                      id="need"
+                      rows={6}
+                      className="w-full px-4 py-3 border border-slate-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all resize-none"
+                      placeholder="Parlez-nous de votre défi décisionnel ou de vos besoins en système..."
+                    />
+                    {errors.need && (
+                      <p className="mt-1 text-sm text-red-600">{errors.need.message}</p>
+                    )}
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center"
+                  >
+                    {isSubmitting ? (
+                      'Envoi en cours...'
+                    ) : (
+                      <>
+                        Envoyer le message
+                        <Send size={20} className="ml-2" />
+                      </>
+                    )}
+                  </button>
+
+                  <p className="text-sm text-slate-500 text-center">
+                    Nous répondons sous 24 heures les jours ouvrables
+                  </p>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="section-padding bg-slate-50">
+        <div className="container-custom">
+          <div className="max-w-4xl mx-auto text-center">
+            <h2 className="text-4xl md:text-5xl font-bold mb-8">
+              Vous préférez discuter rapidement ?
+            </h2>
+            <p className="text-xl text-slate-600 mb-8">
+              Envoyez-nous un message sur WhatsApp pour une réponse immédiate pendant les heures d'ouverture.
+            </p>
+            <a
+              href={generateWhatsAppLink(whatsappMessage)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-green-500 hover:bg-green-600 text-white font-semibold px-10 py-5 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl inline-flex items-center"
+            >
+              <MessageCircle size={24} className="mr-3" />
+              Discuter sur WhatsApp
+            </a>
+          </div>
+        </div>
+      </section>
+    </div>
+  );
+}
