@@ -6,6 +6,8 @@ import { CTASection } from '../components/CTASection';
 export function Trainings() {
   const [filter, setFilter] = useState('all');
 
+  const heroImage = 'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1920';
+
   const trainings = [
     {
       title: 'Excel Avancé pour l\'Analyse de Données',

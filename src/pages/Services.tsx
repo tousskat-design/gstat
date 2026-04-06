@@ -10,7 +10,8 @@ export function Services() {
       title: 'Prestations de Services Informatiques',
       subtitle: 'Concevoir des systèmes digitaux robustes',
       description: 'Nous développons des logiciels, bases de données, plateformes, APIs et systèmes d\'information qui structurent vos opérations et automatisent vos processus.',
-      color: 'from-primary to-teal',
+      color: 'from-primary via-teal to-primary',
+      image: 'https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&cs=tinysrgb&w=1920',
       services: [
         {
           icon: Database,
@@ -41,7 +42,8 @@ export function Services() {
       title: 'Bureau d\'Études & Évaluations',
       subtitle: 'Produire des insights et évaluations fiables',
       description: 'Nous réalisons des études statistiques, systèmes MEAL, évaluations baseline/endline, enquêtes et audits de qualité pour éclairer vos décisions stratégiques.',
-      color: 'from-teal to-primary',
+      color: 'from-teal via-gold to-teal',
+      image: 'https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=1920',
       services: [
         {
           icon: FileBarChart,
@@ -72,7 +74,8 @@ export function Services() {
       title: 'Innovation & Transformation Digitale',
       subtitle: 'Transformer les opérations par des systèmes intelligents',
       description: 'Nous intégrons l\'IA, automatisons les processus, construisons des systèmes de décision et accompagnons votre transformation digitale complète.',
-      color: 'from-gold to-teal',
+      color: 'from-coral via-gold to-coral',
+      image: 'https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1920',
       services: [
         {
           icon: Brain,
@@ -101,15 +104,19 @@ export function Services() {
 
   return (
     <div className="pt-20">
-      <section className="section-padding bg-gradient-to-br from-slate-900 via-primary to-slate-900 text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
+      <section className="section-padding bg-gradient-to-br from-primary via-teal to-primary text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
           <img
-            src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=1920&q=80"
+            src="https://images.pexels.com/photos/325111/pexels-photo-325111.jpeg?auto=compress&cs=tinysrgb&w=1920"
             alt="Technology"
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/90 to-slate-900/90"></div>
+        <div className="absolute inset-0">
+          <div className="absolute top-10 left-10 w-96 h-96 bg-teal-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+          <div className="absolute top-20 right-20 w-96 h-96 bg-gold-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+          <div className="absolute -bottom-20 left-1/2 w-96 h-96 bg-coral-400 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-4000"></div>
+        </div>
 
         <div className="container-custom relative z-10">
           <motion.div
@@ -117,10 +124,10 @@ export function Services() {
             animate={{ opacity: 1, y: 0 }}
             className="max-w-4xl mx-auto text-center"
           >
-            <h1 className="text-5xl md:text-6xl font-bold mb-8">
-              Nos 3 <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-teal">Piliers Stratégiques</span>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-8 font-display">
+              Nos 3 <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-coral-300 to-gold-400 animate-gradient">Piliers Stratégiques</span>
             </h1>
-            <p className="text-xl text-white/90 leading-relaxed">
+            <p className="text-xl md:text-2xl text-white/95 leading-relaxed font-light">
               G-Stat Lab opère à travers trois domaines intégrés qui couvrent l'ensemble du cycle de transformation : de la conception IT, à l'évaluation rigoureuse, jusqu'à l'innovation intelligente.
             </p>
           </motion.div>
@@ -135,32 +142,33 @@ export function Services() {
         >
           <div className="container-custom">
             <div className="max-w-6xl mx-auto">
-              <div className="relative mb-12 rounded-2xl overflow-hidden shadow-xl">
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95 }}
+                whileInView={{ opacity: 1, scale: 1 }}
+                viewport={{ once: true }}
+                className="relative mb-12 rounded-3xl overflow-hidden shadow-2xl group"
+              >
                 <div className="absolute inset-0">
                   <img
-                    src={pillar.id === 'informatique'
-                      ? 'https://images.unsplash.com/photo-1451187580459-43490279c0fa?w=1200&q=80'
-                      : pillar.id === 'etudes'
-                      ? 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=1200&q=80'
-                      : 'https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=1200&q=80'}
+                    src={pillar.image}
                     alt={pillar.title}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
                   />
-                  <div className={`absolute inset-0 bg-gradient-to-r ${pillar.color} opacity-90`}></div>
+                  <div className={`absolute inset-0 bg-gradient-to-r ${pillar.color} opacity-85 group-hover:opacity-75 transition-opacity duration-500`}></div>
                 </div>
                 <div className="relative z-10 flex items-start space-x-6 p-12 text-white">
-                  <div className="w-24 h-24 bg-white/20 backdrop-blur-sm rounded-3xl flex items-center justify-center flex-shrink-0">
-                    <pillar.icon size={48} className="text-white" />
+                  <div className="w-28 h-28 bg-white/10 backdrop-blur-md rounded-3xl flex items-center justify-center flex-shrink-0 border-2 border-white/20 group-hover:border-white/40 transition-all duration-300 animate-pulse-glow">
+                    <pillar.icon size={56} className="text-white" />
                   </div>
                   <div>
-                    <h2 className="text-4xl md:text-5xl font-bold mb-4">{pillar.title}</h2>
-                    <p className="text-xl text-gold font-semibold mb-4">{pillar.subtitle}</p>
-                    <p className="text-lg text-white/90 leading-relaxed max-w-3xl">
+                    <h2 className="text-4xl md:text-5xl font-extrabold mb-4 font-display">{pillar.title}</h2>
+                    <p className="text-xl text-gold-200 font-bold mb-4">{pillar.subtitle}</p>
+                    <p className="text-lg text-white/95 leading-relaxed max-w-3xl">
                       {pillar.description}
                     </p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
 
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 {pillar.services.map((service, index) => (
@@ -170,33 +178,34 @@ export function Services() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.1 }}
-                    className="card p-8 hover:shadow-2xl transition-shadow duration-300"
+                    className="relative card p-8 group overflow-hidden"
                   >
-                    <div className={`w-14 h-14 bg-gradient-to-br ${pillar.color} rounded-xl flex items-center justify-center mb-6`}>
-                      <service.icon size={28} className="text-white" />
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-gradient-to-br from-teal/5 to-transparent rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
+                    <div className={`w-16 h-16 bg-gradient-to-br ${pillar.color} rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:shadow-xl group-hover:scale-110 transition-all duration-300 relative z-10`}>
+                      <service.icon size={32} className="text-white" />
                     </div>
-                    <h3 className="text-2xl font-semibold mb-4">{service.title}</h3>
+                    <h3 className="text-2xl font-bold mb-6 group-hover:text-primary transition-colors font-display">{service.title}</h3>
 
-                    <div className="space-y-4">
-                      <div>
-                        <div className="text-sm font-semibold text-slate-500 uppercase tracking-wide mb-2">
+                    <div className="space-y-5">
+                      <div className="relative pl-4 border-l-2 border-slate-200 group-hover:border-slate-300 transition-colors">
+                        <div className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
                           Problème
                         </div>
-                        <p className="text-slate-600">{service.problem}</p>
+                        <p className="text-slate-600 leading-relaxed">{service.problem}</p>
                       </div>
 
-                      <div>
-                        <div className="text-sm font-semibold text-teal uppercase tracking-wide mb-2">
+                      <div className="relative pl-4 border-l-2 border-teal/50 group-hover:border-teal transition-colors">
+                        <div className="text-xs font-bold text-teal uppercase tracking-wider mb-2">
                           Solution
                         </div>
-                        <p className="text-slate-700 font-medium">{service.solution}</p>
+                        <p className="text-slate-700 font-medium leading-relaxed">{service.solution}</p>
                       </div>
 
-                      <div>
-                        <div className="text-sm font-semibold text-primary uppercase tracking-wide mb-2">
+                      <div className="relative pl-4 border-l-2 border-gold/50 group-hover:border-gold transition-colors">
+                        <div className="text-xs font-bold text-gold uppercase tracking-wider mb-2">
                           Impact
                         </div>
-                        <p className="text-slate-700 font-medium">{service.impact}</p>
+                        <p className="text-slate-700 font-bold leading-relaxed">{service.impact}</p>
                       </div>
                     </div>
                   </motion.div>
@@ -207,27 +216,47 @@ export function Services() {
         </section>
       ))}
 
-      <section className="section-padding bg-primary text-white">
-        <div className="container-custom">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+      <section className="section-padding bg-gradient-to-br from-primary via-teal to-primary text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-0 left-0 w-full h-full" style={{backgroundImage: 'radial-gradient(circle at 2px 2px, rgba(255,255,255,0.15) 1px, transparent 0)', backgroundSize: '40px 40px'}}></div>
+        </div>
+        <div className="container-custom relative z-10">
+          <div className="max-w-5xl mx-auto text-center">
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              className="text-4xl md:text-5xl font-extrabold mb-6 font-display"
+            >
               Notre méthodologie
-            </h2>
-            <p className="text-xl text-white/90 mb-12">
+            </motion.h2>
+            <p className="text-xl text-white/95 mb-12 font-light">
               Quelle que soit le pilier, nous suivons une approche structurée et éprouvée
             </p>
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
               {[
                 { step: '01', title: 'Diagnostic', description: 'Comprendre votre défi spécifique' },
                 { step: '02', title: 'Conception', description: 'Architecturer la solution adaptée' },
                 { step: '03', title: 'Déploiement', description: 'Construire avec votre équipe' },
                 { step: '04', title: 'Transfert', description: 'Assurer l\'autonomie complète' },
               ].map((phase, index) => (
-                <div key={index} className="text-center">
-                  <div className="text-5xl font-bold text-gold mb-4">{phase.step}</div>
-                  <h3 className="text-xl font-semibold mb-2">{phase.title}</h3>
-                  <p className="text-white/80">{phase.description}</p>
-                </div>
+                <motion.div
+                  key={index}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.1 }}
+                  className="relative group"
+                >
+                  <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 group-hover:border-gold/50 transition-all duration-300 group-hover:bg-white/10 h-full">
+                    <div className="text-6xl font-black text-transparent bg-clip-text bg-gradient-to-br from-gold to-coral mb-4 font-display">{phase.step}</div>
+                    <h3 className="text-xl font-bold mb-3 group-hover:text-gold transition-colors">{phase.title}</h3>
+                    <p className="text-white/80 group-hover:text-white transition-colors">{phase.description}</p>
+                  </div>
+                  {index < 3 && (
+                    <div className="hidden md:block absolute top-1/2 -right-3 w-6 h-0.5 bg-gradient-to-r from-gold to-transparent"></div>
+                  )}
+                </motion.div>
               ))}
             </div>
           </div>

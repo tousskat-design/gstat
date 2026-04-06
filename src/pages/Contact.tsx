@@ -74,17 +74,28 @@ export function Contact() {
 
   return (
     <div className="pt-20">
-      <section className="section-padding bg-gradient-to-br from-slate-50 to-white">
-        <div className="container-custom">
+      <section className="section-padding bg-gradient-to-br from-primary via-gold to-primary text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <img
+            src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1920"
+            alt="Contact"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="absolute inset-0">
+          <div className="absolute top-10 left-10 w-96 h-96 bg-teal-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+          <div className="absolute bottom-10 right-10 w-96 h-96 bg-coral-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        </div>
+        <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             className="max-w-4xl mx-auto text-center"
           >
-            <h1 className="text-5xl md:text-6xl font-bold mb-8">
-              Concevons <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-teal">votre système</span>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-8 font-display">
+              Concevons <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-900 via-slate-900 to-primary-900 animate-gradient">votre système</span>
             </h1>
-            <p className="text-xl text-slate-600 leading-relaxed">
+            <p className="text-xl md:text-2xl text-white/95 leading-relaxed font-light">
               Réservez une consultation. Discutez de votre défi décisionnel. Obtenez une solution conçue pour votre contexte.
             </p>
           </motion.div>

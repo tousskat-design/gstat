@@ -107,17 +107,28 @@ export function Projects() {
 
   return (
     <div className="pt-20">
-      <section className="section-padding bg-gradient-to-br from-slate-50 to-white">
-        <div className="container-custom">
+      <section className="section-padding bg-gradient-to-br from-teal via-gold to-teal text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <img
+            src="https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=1920"
+            alt="Projects"
+            className="w-full h-full object-cover"
+          />
+        </div>
+        <div className="absolute inset-0">
+          <div className="absolute top-10 right-10 w-96 h-96 bg-gold-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob"></div>
+          <div className="absolute bottom-10 left-10 w-96 h-96 bg-coral-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-blob animation-delay-2000"></div>
+        </div>
+        <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             className="max-w-4xl mx-auto text-center"
           >
-            <h1 className="text-5xl md:text-6xl font-bold mb-8">
-              Vrais problèmes. Vraies interventions. <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-teal">Vrais résultats.</span>
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-8 font-display">
+              Vrais problèmes. Vraies interventions. <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-900 via-slate-900 to-primary-900 animate-gradient">Vrais résultats.</span>
             </h1>
-            <p className="text-xl text-slate-600 leading-relaxed">
+            <p className="text-xl md:text-2xl text-white/95 leading-relaxed font-light">
               Systèmes de décision qui ont généré un impact mesurable pour des organisations à travers l'Afrique et au-delà.
             </p>
           </motion.div>
@@ -131,10 +142,10 @@ export function Projects() {
               <button
                 key={industry}
                 onClick={() => setFilter(industry)}
-                className={`px-6 py-3 rounded-lg font-semibold transition-all ${
+                className={`px-6 py-3 rounded-xl font-bold transition-all duration-300 ${
                   filter === industry
-                    ? 'bg-primary text-white shadow-lg'
-                    : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200'
+                    ? 'bg-gradient-to-r from-primary to-teal text-white shadow-xl shadow-teal/30 scale-105'
+                    : 'bg-white text-slate-600 hover:bg-slate-50 border-2 border-slate-200 hover:border-teal/30 hover:scale-105'
                 }`}
               >
                 {industry === 'all' ? 'Tous les Projets' : industry}

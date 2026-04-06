@@ -143,10 +143,10 @@ export function Offers() {
 
   return (
     <div className="pt-20">
-      <section className="section-padding bg-gradient-to-br from-slate-900 via-primary to-slate-900 text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
+      <section className="section-padding bg-gradient-to-br from-primary via-coral to-primary text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
           <img
-            src="https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=1920&q=80"
+            src="https://images.pexels.com/photos/3184291/pexels-photo-3184291.jpeg?auto=compress&cs=tinysrgb&w=1920"
             alt="Business planning"
             className="w-full h-full object-cover"
           />

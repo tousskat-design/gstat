@@ -5,15 +5,19 @@ import { CTASection } from '../components/CTASection';
 export function About() {
   return (
     <div className="pt-20">
-      <section className="section-padding bg-gradient-to-br from-slate-900 via-primary to-slate-900 text-white relative overflow-hidden">
-        <div className="absolute inset-0 opacity-20">
+      <section className="section-padding bg-gradient-to-br from-primary via-teal to-primary text-white relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
           <img
-            src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?w=1920&q=80"
+            src="https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=1920"
             alt="Team collaboration"
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="absolute inset-0 bg-gradient-to-r from-primary/90 to-slate-900/90"></div>
+        <div className="absolute inset-0">
+          <div className="absolute top-20 left-20 w-96 h-96 bg-teal-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob"></div>
+          <div className="absolute bottom-20 right-20 w-96 h-96 bg-gold-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-2000"></div>
+          <div className="absolute top-1/2 left-1/2 w-96 h-96 bg-coral-400 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-blob animation-delay-4000"></div>
+        </div>
 
         <div className="container-custom relative z-10">
           <motion.div
@@ -21,10 +25,10 @@ export function About() {
             animate={{ opacity: 1, y: 0 }}
             className="max-w-4xl mx-auto text-center"
           >
-            <h1 className="text-5xl md:text-6xl font-bold mb-8">
-              Nous sommes des <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold to-teal">architectes de systèmes</span>, pas des constructeurs d'outils
+            <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-8 font-display">
+              Nous sommes des <span className="text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-coral-300 to-gold-400 animate-gradient">architectes de systèmes</span>, pas des constructeurs d'outils
             </h1>
-            <p className="text-xl text-white/90 leading-relaxed">
+            <p className="text-xl md:text-2xl text-white/95 leading-relaxed font-light">
               G-Stat Lab existe pour éliminer l'écart entre la disponibilité des données et l'action stratégique. Nous concevons des systèmes de décision pour les organisations qui refusent de fonctionner uniquement à l'intuition.
             </p>
           </motion.div>
@@ -133,13 +137,14 @@ export function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                className="card p-8"
+                className="card p-8 group relative overflow-hidden"
               >
-                <div className="w-14 h-14 bg-gradient-to-br from-primary to-teal rounded-xl flex items-center justify-center mb-6">
-                  <principle.icon size={28} className="text-white" />
+                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-teal/10 to-transparent rounded-full -mr-12 -mt-12 group-hover:scale-150 transition-transform duration-500"></div>
+                <div className="w-16 h-16 bg-gradient-to-br from-primary via-teal to-teal rounded-2xl flex items-center justify-center mb-6 shadow-lg group-hover:shadow-xl group-hover:scale-110 transition-all duration-300 relative z-10 animate-pulse-glow">
+                  <principle.icon size={32} className="text-white" />
                 </div>
-                <h3 className="text-xl font-semibold mb-3">{principle.title}</h3>
-                <p className="text-slate-600 leading-relaxed">{principle.description}</p>
+                <h3 className="text-xl font-bold mb-3 group-hover:text-primary transition-colors font-display">{principle.title}</h3>
+                <p className="text-slate-600 leading-relaxed group-hover:text-slate-700 transition-colors">{principle.description}</p>
               </motion.div>
             ))}
           </div>
