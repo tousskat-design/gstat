@@ -11,7 +11,7 @@ export function Footer() {
           <div>
             <div className="flex items-center space-x-3 mb-6">
               <img
-                src="/ChatGPT_Image_28_janv._2026,_11_08_31.png"
+                src="/ChatGPT_Image_28_janv._2026,_11_08_31 copy copy.png"
                 alt="G-Stat Lab"
                 className="h-16 w-auto"
               />

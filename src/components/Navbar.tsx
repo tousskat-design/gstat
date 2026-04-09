@@ -40,7 +40,7 @@ export function Navbar() {
         <div className="flex items-center justify-between h-20">
           <Link to="/" className="flex items-center space-x-3 group">
             <img
-              src="/ChatGPT_Image_28_janv._2026,_11_08_31.png"
+              src="/ChatGPT_Image_28_janv._2026,_11_08_31 copy copy.png"
               alt="G-Stat Lab"
               className="h-12 w-auto group-hover:scale-105 transition-transform duration-300"
             />
