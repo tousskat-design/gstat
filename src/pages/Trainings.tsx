@@ -1,346 +1,360 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
-import { TrainingCard } from '../components/TrainingCard';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Clock, BarChart2, Calendar, ArrowRight, CheckCircle2, Users, Award, BookOpen, Cpu } from 'lucide-react';
 import { CTASection } from '../components/CTASection';
+import { PageHero } from '../components/PageHero';
+
+const heroSlides = [
+  { image: 'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1920', label: 'Formations professionnelles' },
+  { image: 'https://images.pexels.com/photos/1181396/pexels-photo-1181396.jpeg?auto=compress&cs=tinysrgb&w=1920', label: 'Développement des compétences' },
+  { image: 'https://images.pexels.com/photos/3182812/pexels-photo-3182812.jpeg?auto=compress&cs=tinysrgb&w=1920', label: 'Travaux pratiques' },
+];
+
+const levelColors: Record<string, { bg: string; text: string; label: string }> = {
+  beginner: { bg: '#10b98115', text: '#10b981', label: 'Débutant' },
+  intermediate: { bg: '#F77F0015', text: '#F77F00', label: 'Intermédiaire' },
+  advanced: { bg: '#EF476F15', text: '#EF476F', label: 'Avancé' },
+};
+
+const trainings = [
+  {
+    title: "Excel Avancé pour l'Analyse de Données",
+    category: 'data-analysis',
+    duration: '3 jours',
+    level: 'intermediate',
+    description: 'Maîtrisez les tableaux croisés dynamiques, formules avancées, validation de données et création de tableaux de bord.',
+    objectives: ["Construire des tableaux de bord dynamiques avec TCD", "Utiliser les formules avancées (INDEX-EQUIV)", "Automatiser les rapports avec les macros", "Créer des visualisations professionnelles"],
+    outcomes: ["Réduire le temps de reporting de 70%", "Tableaux de bord mensuels automatisés", "Éliminer les erreurs de saisie manuelle"],
+    accent: '#10b981',
+    image: 'https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=800',
+    nextSession: '2026-04-15',
+  },
+  {
+    title: 'Power BI: De la donnée à l\'insight',
+    category: 'data-analysis',
+    duration: '5 jours',
+    level: 'intermediate',
+    description: 'Formation Power BI complète : modélisation de données, DAX, meilleures pratiques de visualisation et déploiement.',
+    objectives: ['Se connecter à de multiples sources de données', 'Concevoir des modèles de données en étoile', 'Rédiger des mesures DAX', 'Publier et partager des rapports en toute sécurité'],
+    outcomes: ['Construire des tableaux de bord de département', 'Automatiser le reporting KPI', 'Activer le self-service analytics'],
+    accent: '#F77F00',
+    image: 'https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=800',
+    nextSession: '2026-04-22',
+  },
+  {
+    title: 'Python pour l\'Analyse de Données',
+    category: 'data-analysis',
+    duration: '5 jours',
+    level: 'intermediate',
+    description: 'Formation Python pratique axée sur la manipulation, l\'analyse et la visualisation de données avec pandas et matplotlib.',
+    objectives: ['Maîtriser pandas pour la manipulation de données', 'Nettoyer et transformer des datasets complexes', 'Effectuer des analyses statistiques', 'Automatiser des tâches répétitives'],
+    outcomes: ['Automatiser les flux de nettoyage de données', 'Analyser des datasets de millions de lignes', 'Générer des rapports automatisés'],
+    accent: '#00B4D8',
+    image: 'https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=800',
+  },
+  {
+    title: 'Conception de Systèmes MEAL',
+    category: 'meal',
+    duration: '3 jours',
+    level: 'advanced',
+    description: "Concevez et implémentez des cadres S&E robustes, sélection d'indicateurs, assurance qualité et digitalisation MEAL.",
+    objectives: ['Concevoir une théorie du changement et des cadres logiques', "Sélectionner des indicateurs SMART", 'Construire des outils de collecte de données', 'Implémenter des protocoles de qualité des données'],
+    outcomes: ['Concevoir des cadres MEAL complets', 'Construire des systèmes de collecte digitaux', 'Implémenter des protocoles QA'],
+    accent: '#EF476F',
+    image: 'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800',
+    nextSession: '2026-05-10',
+  },
+  {
+    title: 'KoboToolbox: Collecte Terrain Digitale',
+    category: 'meal',
+    duration: '2 jours',
+    level: 'beginner',
+    description: 'Créez des formulaires de collecte mobile, déployez-les aux équipes terrain et analysez les résultats dans KoboToolbox.',
+    objectives: ['Concevoir des formulaires d\'enquête avec logique', 'Déployer sur appareils mobiles', 'Collecter des données GPS et photos', 'Construire des tableaux de bord de base'],
+    outcomes: ['Remplacer les formulaires papier', 'Visibilité des données en temps réel', 'Réduire le temps de saisie à zéro'],
+    accent: '#10b981',
+    image: 'https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=800',
+  },
+  {
+    title: 'Microsoft Office Suite Maîtrise',
+    category: 'office-tools',
+    duration: '5 jours',
+    level: 'beginner',
+    description: 'Formation complète sur Word, Excel, PowerPoint et Outlook pour la productivité professionnelle.',
+    objectives: ['Créer des documents professionnels dans Word', 'Construire des tableurs et graphiques dans Excel', 'Concevoir des présentations convaincantes', 'Gérer efficacement emails et calendrier'],
+    outcomes: ['Création de documents professionnels', 'Organisation efficace des données', 'Présentations soignées'],
+    accent: '#F77F00',
+    image: 'https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=800',
+    nextSession: '2026-04-28',
+  },
+  {
+    title: 'ChatGPT pour le Travail Professionnel',
+    category: 'ai',
+    duration: '1 jour',
+    level: 'beginner',
+    description: "Formation IA pratique : utilisez ChatGPT et d'autres outils IA pour booster productivité et qualité du travail.",
+    objectives: ['Rédiger des prompts efficaces', 'Générer et affiner du contenu', "Analyser des données avec l'assistance IA", 'Automatiser les tâches routinières'],
+    outcomes: ['Rédiger des rapports 3x plus vite', 'Générer des résumés de données instantanément', 'Brainstormer des solutions efficacement'],
+    accent: '#00B4D8',
+    image: 'https://images.pexels.com/photos/8438918/pexels-photo-8438918.jpeg?auto=compress&cs=tinysrgb&w=800',
+    nextSession: '2026-04-12',
+  },
+  {
+    title: "Analyse de Données par l'IA",
+    category: 'ai',
+    duration: '3 jours',
+    level: 'advanced',
+    description: "Utilisez l'IA et le machine learning pour extraire des insights, prédire des tendances et automatiser l'analyse.",
+    objectives: ['Appliquer le ML aux problèmes métier', 'Construire des modèles prédictifs', 'Utiliser les plateformes AutoML', "Interpréter les résultats IA"],
+    outcomes: ['Prédire les tendances et résultats', 'Automatiser la détection de patterns', 'Construire des systèmes de recommandation'],
+    accent: '#EF476F',
+    image: 'https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=800',
+  },
+];
+
+const categories = [
+  { value: 'all', label: 'Toutes les Formations', icon: BookOpen },
+  { value: 'data-analysis', label: 'Analyse de Données', icon: BarChart2 },
+  { value: 'meal', label: 'MEAL', icon: CheckCircle2 },
+  { value: 'office-tools', label: 'Office Tools', icon: Users },
+  { value: 'ai', label: 'IA & Automation', icon: Cpu },
+];
 
 export function Trainings() {
   const [filter, setFilter] = useState('all');
-
-  const heroImage = 'https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1920';
-
-  const trainings = [
-    {
-      title: 'Excel Avancé pour l\'Analyse de Données',
-      category: 'data-analysis',
-      duration: '3 jours',
-      level: 'intermediate',
-      description: 'Maîtrisez les tableaux croisés dynamiques, formules avancées, validation de données et création de tableaux de bord.',
-      objectives: [
-        'Construire des tableaux de bord dynamiques avec TCD',
-        'Utiliser les formules avancées (INDEX-EQUIV, formules matricielles)',
-        'Automatiser les rapports avec les macros',
-        'Créer des visualisations de données professionnelles',
-      ],
-      targetAudience: 'Agents S&E, analystes de données, chefs de projet',
-      practicalOutcomes: [
-        'Réduire le temps de création de rapports de 70%',
-        'Construire des tableaux de bord mensuels automatisés',
-        'Éliminer les erreurs de saisie manuelle',
-      ],
-      price: 'Nous contacter',
-      nextSession: '2026-04-15',
-    },
-    {
-      title: 'Power BI: From Data to Insights',
-      category: 'data-analysis',
-      duration: '5 days',
-      level: 'intermediate',
-      description: 'Complete Power BI training: data modeling, DAX, visualization best practices, and deployment.',
-      objectives: [
-        'Connect to multiple data sources',
-        'Design star schema data models',
-        'Write DAX measures and calculated columns',
-        'Build interactive dashboards',
-        'Publish and share reports securely',
-      ],
-      targetAudience: 'BI analysts, decision-makers, data managers',
-      practicalOutcomes: [
-        'Build department dashboards',
-        'Automate KPI reporting',
-        'Enable self-service analytics',
-      ],
-      price: 'Contact us',
-      nextSession: '2026-04-22',
-    },
-    {
-      title: 'Python for Data Analysis',
-      category: 'data-analysis',
-      duration: '5 days',
-      level: 'intermediate',
-      description: 'Practical Python training focused on data manipulation, analysis, and visualization with pandas and matplotlib.',
-      objectives: [
-        'Master pandas for data manipulation',
-        'Clean and transform messy datasets',
-        'Perform statistical analysis',
-        'Create publication-quality visualizations',
-        'Automate repetitive analysis tasks',
-      ],
-      targetAudience: 'Data analysts, researchers, technical staff',
-      practicalOutcomes: [
-        'Automate data cleaning workflows',
-        'Analyze datasets with millions of rows',
-        'Generate automated reports',
-      ],
-      price: 'Contact us',
-    },
-    {
-      title: 'MEAL Systems Design',
-      category: 'meal',
-      duration: '3 days',
-      level: 'advanced',
-      description: 'Design and implement robust M&E frameworks, indicator selection, data quality assurance, and MEAL digitalization.',
-      objectives: [
-        'Design theory of change and log frames',
-        'Select SMART indicators',
-        'Build data collection tools',
-        'Design MEAL information systems',
-        'Implement data quality protocols',
-      ],
-      targetAudience: 'M&E managers, program directors, MEAL coordinators',
-      practicalOutcomes: [
-        'Design complete MEAL frameworks',
-        'Build digital data collection systems',
-        'Implement quality assurance protocols',
-      ],
-      price: 'Contact us',
-      nextSession: '2026-05-10',
-    },
-    {
-      title: 'KoboToolbox: Digital Data Collection',
-      category: 'meal',
-      duration: '2 days',
-      level: 'beginner',
-      description: 'Build mobile data collection forms, deploy to field teams, and analyze results in KoboToolbox.',
-      objectives: [
-        'Design survey forms with logic',
-        'Deploy to mobile devices',
-        'Collect GPS and photo data',
-        'Export and analyze data',
-        'Build basic dashboards',
-      ],
-      targetAudience: 'Field coordinators, M&E officers, survey teams',
-      practicalOutcomes: [
-        'Replace paper forms with mobile collection',
-        'Real-time data visibility',
-        'Reduce data entry time to zero',
-      ],
-      price: 'Contact us',
-    },
-    {
-      title: 'Microsoft Office Suite Mastery',
-      category: 'office-tools',
-      duration: '5 days',
-      level: 'beginner',
-      description: 'Complete training on Word, Excel, PowerPoint, and Outlook for professional productivity.',
-      objectives: [
-        'Create professional documents in Word',
-        'Build spreadsheets and charts in Excel',
-        'Design compelling presentations',
-        'Manage email and calendar effectively',
-      ],
-      targetAudience: 'Administrative staff, program assistants, all staff',
-      practicalOutcomes: [
-        'Professional document creation',
-        'Efficient data organization',
-        'Polished presentations',
-      ],
-      price: 'Contact us',
-      nextSession: '2026-04-28',
-    },
-    {
-      title: 'ChatGPT for Professional Work',
-      category: 'ai',
-      duration: '1 day',
-      level: 'beginner',
-      description: 'Practical AI training: use ChatGPT and other AI tools to boost productivity and work quality.',
-      objectives: [
-        'Write effective prompts',
-        'Generate and refine content',
-        'Analyze data with AI assistance',
-        'Automate routine tasks',
-        'Understand AI limitations',
-      ],
-      targetAudience: 'All professional staff',
-      practicalOutcomes: [
-        'Draft reports 3x faster',
-        'Generate data summaries instantly',
-        'Brainstorm solutions effectively',
-      ],
-      price: 'Contact us',
-      nextSession: '2026-04-12',
-    },
-    {
-      title: 'AI-Powered Data Analysis',
-      category: 'ai',
-      duration: '3 days',
-      level: 'advanced',
-      description: 'Use AI and machine learning tools to extract insights, predict trends, and automate analysis.',
-      objectives: [
-        'Apply ML to business problems',
-        'Build predictive models',
-        'Use AutoML platforms',
-        'Interpret AI results',
-        'Deploy AI in workflows',
-      ],
-      targetAudience: 'Data analysts, researchers, technical managers',
-      practicalOutcomes: [
-        'Predict trends and outcomes',
-        'Automate pattern detection',
-        'Build recommendation systems',
-      ],
-      price: 'Contact us',
-    },
-  ];
-
-  const categories = [
-    { value: 'all', label: 'All Trainings' },
-    { value: 'data-analysis', label: 'Data Analysis' },
-    { value: 'meal', label: 'MEAL' },
-    { value: 'office-tools', label: 'Office Tools' },
-    { value: 'ai', label: 'AI & Automation' },
-  ];
-
-  const filteredTrainings = filter === 'all'
-    ? trainings
-    : trainings.filter(t => t.category === filter);
+  const filtered = filter === 'all' ? trainings : trainings.filter((t) => t.category === filter);
 
   return (
-    <div className="pt-20">
-      <section className="section-padding bg-gradient-to-br from-slate-50 to-white">
-        <div className="container-custom">
+    <div className="pt-[72px]">
+      <PageHero
+        badge="Formations Professionnelles"
+        title={
+          <>
+            Bâtir la capacité.{' '}
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B4D8] via-[#F77F00] to-[#EF476F] animate-gradient">
+              Pas la dépendance.
+            </span>
+          </>
+        }
+        subtitle="Formations professionnelles qui créent des équipes autonomes capables de maîtriser leurs systèmes de données — de Excel à l'IA."
+        slides={heroSlides}
+      />
+
+      <section className="section-padding bg-white relative overflow-hidden">
+        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#00B4D8]/3 rounded-full filter blur-[100px] pointer-events-none" />
+
+        <div className="container-custom relative z-10">
+          <div className="flex flex-wrap justify-center gap-2.5 mb-14">
+            {categories.map((cat) => {
+              const Icon = cat.icon;
+              return (
+                <button
+                  key={cat.value}
+                  onClick={() => setFilter(cat.value)}
+                  className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 ${
+                    filter === cat.value
+                      ? 'bg-gradient-to-r from-[#0F4C5C] to-[#00B4D8] text-white shadow-lg shadow-[#00B4D8]/25 scale-105'
+                      : 'bg-white text-slate-600 border-2 border-slate-200 hover:border-[#00B4D8]/40 hover:text-[#0F4C5C] hover:scale-105'
+                  }`}
+                >
+                  <Icon size={15} />
+                  {cat.label}
+                </button>
+              );
+            })}
+          </div>
+
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={filter}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -10 }}
+              transition={{ duration: 0.3 }}
+              className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+            >
+              {filtered.map((training, index) => {
+                const lvl = levelColors[training.level];
+                return (
+                  <motion.div
+                    key={training.title}
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: index * 0.07 }}
+                    className="group rounded-3xl overflow-hidden border border-slate-100 shadow-md hover:shadow-2xl transition-all duration-500 bg-white hover:-translate-y-2"
+                  >
+                    <div className="relative h-44 overflow-hidden">
+                      <img
+                        src={training.image}
+                        alt={training.title}
+                        className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-700"
+                      />
+                      <div
+                        className="absolute inset-0 opacity-82"
+                        style={{ background: `linear-gradient(135deg, ${training.accent}cc, #0F4C5Ccc)` }}
+                      />
+                      <div className="absolute top-3 left-3 right-3 flex items-center justify-between">
+                        <span
+                          className="text-xs font-bold px-3 py-1.5 rounded-full backdrop-blur-sm"
+                          style={{ background: `${lvl.bg}`, color: lvl.text, border: `1px solid ${lvl.text}40` }}
+                        >
+                          {lvl.label}
+                        </span>
+                        <span className="bg-white/20 backdrop-blur-sm border border-white/30 text-white text-xs font-bold px-3 py-1.5 rounded-full">
+                          {training.duration}
+                        </span>
+                      </div>
+                      <div className="absolute bottom-3 left-4 right-4">
+                        <h3 className="text-white font-extrabold text-base font-display leading-tight">{training.title}</h3>
+                      </div>
+                    </div>
+
+                    <div className="p-6">
+                      <p className="text-slate-600 text-sm leading-relaxed mb-5">{training.description}</p>
+
+                      <div className="mb-5">
+                        <div className="text-xs font-bold uppercase tracking-widest mb-3" style={{ color: training.accent }}>Objectifs</div>
+                        <ul className="space-y-2">
+                          {training.objectives.slice(0, 3).map((obj, i) => (
+                            <li key={i} className="flex items-start gap-2">
+                              <CheckCircle2 size={14} className="flex-shrink-0 mt-0.5" style={{ color: training.accent }} />
+                              <span className="text-slate-600 text-xs leading-snug">{obj}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div
+                        className="rounded-xl p-4 mb-5"
+                        style={{ background: `${training.accent}08`, border: `1px solid ${training.accent}20` }}
+                      >
+                        <div className="text-xs font-bold uppercase tracking-widest mb-2" style={{ color: training.accent }}>Vous saurez</div>
+                        {training.outcomes.slice(0, 2).map((o, i) => (
+                          <div key={i} className="flex items-center gap-2">
+                            <div className="w-1.5 h-1.5 rounded-full flex-shrink-0" style={{ background: training.accent }} />
+                            <span className="text-slate-700 text-xs font-semibold">{o}</span>
+                          </div>
+                        ))}
+                      </div>
+
+                      {training.nextSession && (
+                        <div className="flex items-center gap-2 text-xs text-slate-500 mb-4">
+                          <Calendar size={13} />
+                          <span>Prochaine session : <strong className="text-slate-700">{new Date(training.nextSession).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' })}</strong></span>
+                        </div>
+                      )}
+
+                      <a
+                        href="/contact"
+                        className="flex items-center justify-center gap-2 w-full text-white font-bold py-3 rounded-xl transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 text-sm"
+                        style={{ background: `linear-gradient(135deg, ${training.accent}, #0F4C5C)` }}
+                      >
+                        S&apos;inscrire
+                        <ArrowRight size={16} />
+                      </a>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </section>
+
+      <section className="section-padding bg-[#030f12] text-white relative overflow-hidden">
+        <div className="absolute inset-0 pointer-events-none overflow-hidden">
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#00B4D8] rounded-full filter blur-[150px] opacity-8 animate-blob" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#F77F00] rounded-full filter blur-[120px] opacity-6 animate-blob animation-delay-2000" />
+          <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(0,180,216,0.06) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
+        </div>
+
+        <div className="container-custom relative z-10">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-4xl mx-auto text-center"
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-14"
           >
-            <h1 className="text-5xl md:text-6xl font-bold mb-8">
-              Bâtir la capacité. <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-teal">Pas la dépendance.</span>
-            </h1>
-            <p className="text-xl text-slate-600 leading-relaxed">
-              Formations professionnelles qui créent des équipes autonomes capables de maîtriser leurs systèmes de données.
-            </p>
+            <h2 className="text-4xl md:text-5xl font-extrabold font-display">
+              Notre approche{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B4D8] to-[#F77F00]">pédagogique</span>
+            </h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+            {[
+              { icon: BookOpen, title: 'Pratique, pas théorique', desc: 'Chaque formation est à 70% de pratique avec de vrais datasets et scénarios.', color: '#00B4D8' },
+              { icon: Award, title: 'Compétences opérationnelles', desc: "Apprenez ce que vous utiliserez lundi, pas des concepts académiques.", color: '#F77F00' },
+              { icon: Users, title: 'Petites cohortes', desc: 'Maximum 15 participants par session pour une attention personnalisée.', color: '#EF476F' },
+              { icon: CheckCircle2, title: 'Support post-formation', desc: "30 jours de support email pour aider à appliquer ce que vous avez appris.", color: '#10b981' },
+              { icon: Cpu, title: 'Curriculum personnalisé', desc: "Nous adaptons le contenu aux outils et données réels de votre organisation.", color: '#00B4D8' },
+              { icon: Award, title: 'Certification', desc: 'Recevez une certification reconnue à la réussite de la formation.', color: '#F77F00' },
+            ].map((item, i) => (
+              <motion.div
+                key={i}
+                initial={{ opacity: 0, y: 20 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                className="group flex items-start gap-4 p-6 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm hover:border-white/20 hover:bg-white/8 transition-all duration-300"
+              >
+                <div
+                  className="w-12 h-12 rounded-xl flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform border border-white/10"
+                  style={{ background: `${item.color}18` }}
+                >
+                  <item.icon size={22} style={{ color: item.color }} />
+                </div>
+                <div>
+                  <h4 className="font-bold text-white mb-1 font-display">{item.title}</h4>
+                  <p className="text-white/60 text-sm leading-relaxed">{item.desc}</p>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="relative rounded-3xl overflow-hidden"
+          >
+            <div className="absolute inset-0">
+              <img
+                src="https://images.pexels.com/photos/3184465/pexels-photo-3184465.jpeg?auto=compress&cs=tinysrgb&w=1920"
+                alt="Training"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0F4C5C]/95 to-[#0F4C5C]/80" />
+            </div>
+            <div className="relative z-10 p-10 md:p-14">
+              <h3 className="text-2xl font-extrabold text-white mb-8 font-display">Packages Corporate</h3>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                {[
+                  { size: '5–10 personnes', discount: '10% de remise', color: '#00B4D8' },
+                  { size: '11–20 personnes', discount: '20% de remise', color: '#F77F00' },
+                  { size: '21+ personnes', discount: 'Tarif sur mesure', color: '#EF476F' },
+                ].map((pkg, i) => (
+                  <div
+                    key={i}
+                    className="text-center p-6 rounded-2xl border border-white/15 backdrop-blur-sm hover:border-white/30 transition-all duration-300 group"
+                    style={{ background: `${pkg.color}12` }}
+                  >
+                    <div className="text-3xl font-extrabold text-white mb-1 font-display">{pkg.size}</div>
+                    <div className="font-bold mb-3" style={{ color: pkg.color }}>{pkg.discount}</div>
+                    <p className="text-white/65 text-sm">Formation sur site disponible. Curriculum adapté à vos besoins.</p>
+                  </div>
+                ))}
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
 
-      <section className="section-padding">
-        <div className="container-custom">
-          <div className="flex flex-wrap justify-center gap-3 mb-12">
-            {categories.map((cat) => (
-              <button
-                key={cat.value}
-                onClick={() => setFilter(cat.value)}
-                className={`px-6 py-3 rounded-lg font-semibold transition-all ${
-                  filter === cat.value
-                    ? 'bg-primary text-white shadow-lg'
-                    : 'bg-white text-slate-600 hover:bg-slate-50 border border-slate-200'
-                }`}
-              >
-                {cat.label}
-              </button>
-            ))}
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {filteredTrainings.map((training, index) => (
-              <motion.div
-                key={training.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: index * 0.1 }}
-              >
-                <TrainingCard
-                  title={training.title}
-                  category={training.category}
-                  duration={training.duration}
-                  level={training.level}
-                  description={training.description}
-                  link="/contact"
-                  nextSession={training.nextSession}
-                />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="section-padding bg-slate-50">
-        <div className="container-custom">
-          <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl md:text-5xl font-bold mb-12 text-center">
-              Our training approach
-            </h2>
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-              {[
-                {
-                  title: 'Practical, not theoretical',
-                  description: 'Every training is 70% hands-on practice with real datasets and scenarios.',
-                },
-                {
-                  title: 'Job-ready skills',
-                  description: 'Learn what you\'ll actually use on Monday, not academic concepts.',
-                },
-                {
-                  title: 'Small cohorts',
-                  description: 'Maximum 15 participants per session for personalized attention.',
-                },
-                {
-                  title: 'Post-training support',
-                  description: '30 days of email support to help apply what you learned.',
-                },
-                {
-                  title: 'Custom curriculum',
-                  description: 'We adapt content to your organization\'s actual tools and data.',
-                },
-                {
-                  title: 'Certification',
-                  description: 'Receive recognized certification upon successful completion.',
-                },
-              ].map((item, index) => (
-                <div key={index} className="flex items-start space-x-4">
-                  <div className="w-8 h-8 bg-gradient-to-br from-primary to-teal rounded-lg flex items-center justify-center flex-shrink-0 mt-1">
-                    <span className="text-white font-bold">✓</span>
-                  </div>
-                  <div>
-                    <h3 className="text-xl font-semibold mb-2">{item.title}</h3>
-                    <p className="text-slate-600">{item.description}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section-padding">
-        <div className="container-custom">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-8">
-              Corporate training packages
-            </h2>
-            <p className="text-xl text-slate-600 mb-12">
-              Train your entire team with customized programs delivered at your location.
-            </p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {[
-                { size: '5-10 people', discount: '10% off' },
-                { size: '11-20 people', discount: '20% off' },
-                { size: '21+ people', discount: 'Custom pricing' },
-              ].map((pkg, index) => (
-                <div key={index} className="card p-8">
-                  <div className="text-3xl font-bold text-primary mb-2">{pkg.size}</div>
-                  <div className="text-xl font-semibold text-teal mb-4">{pkg.discount}</div>
-                  <p className="text-slate-600 text-sm">
-                    On-site delivery available. Custom curriculum tailored to your needs.
-                  </p>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
       <CTASection
-        title="Invest in your team's capability"
-        description="Contact us to discuss training needs, schedule sessions, or design custom curriculum."
-        primaryCTA={{
-          text: 'Register for training',
-          link: '/contact',
-        }}
-        secondaryCTA={{
-          text: 'Request custom program',
-          link: '/contact',
-        }}
+        title="Investissez dans les capacités de votre équipe"
+        description="Contactez-nous pour discuter de vos besoins en formation, planifier des sessions ou concevoir un curriculum personnalisé."
+        primaryCTA={{ text: "S'inscrire à une formation", link: '/contact' }}
+        secondaryCTA={{ text: 'Programme personnalisé', link: '/contact' }}
       />
     </div>
   );
