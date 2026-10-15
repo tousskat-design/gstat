@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Video as LucideIcon } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface ServiceCardProps {

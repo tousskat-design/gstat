@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Clock, Users, Award } from 'lucide-react';
+import { Clock, Award } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 interface TrainingCardProps {
