@@ -132,6 +132,7 @@ jobs:
           summary = "\n".join(lines) + "\n"
           with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as handle:
               handle.write(summary)
+          print(summary)
           if missing or not port_valid or not direct_match:
               print("Prerequis incomplets ; consulter le resume du workflow. Aucune valeur de secret n'est affichee.")
               sys.exit(1)

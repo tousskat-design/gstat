@@ -28,3 +28,23 @@ Vite produit le dossier `dist/`. Les variables Supabase sont intégrées au mome
 - Examiner la configuration active du VPS avant d’ajouter le site, valider la configuration du serveur web et vérifier la disponibilité de SCEA avant et après l’activation de gstat.
 
 La publication sur le VPS, le certificat et le bon fonctionnement du formulaire de contact doivent être vérifiés dans l’environnement de production.
+
+## Contrôles GitHub avant publication
+
+Le workflow `.github/workflows/gstat-readiness.yml` vérifie la compilation, la présence des paramètres et le pointage public de `gstatlab.org`. Il ne se connecte pas au VPS et ne modifie aucun site ni aucun enregistrement DNS.
+
+Les paramètres attendus dans **Settings → Secrets and variables → Actions** sont :
+
+| Nom | Type |
+| --- | --- |
+| `GSTAT_SSH_HOST` | Variable ou secret : IP ou nom du VPS |
+| `GSTAT_SSH_USER` | Variable ou secret : utilisateur SSH |
+| `GSTAT_SSH_PORT` | Variable ou secret facultatif ; 22 par défaut |
+| `GSTAT_SSH_PRIVATE_KEY` | Secret : clé privée de l’accès réservé à gstat |
+| `GSTAT_SSH_KNOWN_HOSTS` | Secret : identité du serveur SSH vérifiée au préalable |
+| `VITE_SUPABASE_URL` | Variable ou secret : URL du projet gstat |
+| `VITE_SUPABASE_ANON_KEY` | Variable ou secret : clé publique du projet gstat |
+
+Le contrôle s’arrête si un paramètre obligatoire manque ou si le pointage direct ne peut pas être confirmé. Un domaine servi par un proxy nécessite une vérification complémentaire. Le rapport indique la présence des paramètres sans afficher leurs valeurs.
+
+Un contrôle réussi ne valide pas l’authentification SSH, la configuration du serveur web ou Supabase. Leur vérification et l’activation du site restent nécessaires avant de considérer le déploiement comme terminé.
