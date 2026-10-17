@@ -3,7 +3,7 @@ import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, MessageCircle } from 'lucide-react';
+import { Mail, Phone, MapPin, Send, MessageCircle, Sparkles, Bot } from 'lucide-react';
 import { supabase } from '../lib/supabase';
 import { generateWhatsAppLink } from '../lib/utils';
 
@@ -322,21 +322,34 @@ export function Contact() {
       <section className="section-padding bg-slate-50">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold mb-8">
-              Vous préférez discuter rapidement ?
+            <div className="inline-flex items-center gap-2 bg-[#00B4D8]/10 border border-[#00B4D8]/20 rounded-full px-5 py-2 mb-6">
+              <Sparkles size={16} className="text-[#00B4D8]" />
+              <span className="text-[#0F4C5C] text-xs font-bold tracking-widest uppercase">Assistant Intelligent</span>
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-[#0F4C5C] font-display">
+              Discutez avec notre{' '}
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B4D8] to-[#F77F00]">
+                assistant IA
+              </span>
             </h2>
-            <p className="text-xl text-slate-600 mb-8">
-              Envoyez-nous un message sur WhatsApp pour une réponse immédiate pendant les heures d'ouverture.
+            <p className="text-xl text-slate-600 mb-8 max-w-2xl mx-auto leading-relaxed">
+              Notre assistant intelligent est disponible 24/7 en bas a droite de chaque page. Il repond instantanement sur nos services, offres, formations, et peut capter vos coordonnees pour un rappel.
             </p>
-            <a
-              href={generateWhatsAppLink(whatsappMessage)}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-green-500 hover:bg-green-600 text-white font-semibold px-10 py-5 rounded-lg transition-all duration-300 shadow-lg hover:shadow-xl inline-flex items-center"
-            >
-              <MessageCircle size={24} className="mr-3" />
-              Discuter sur WhatsApp
-            </a>
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <div className="inline-flex items-center gap-3 bg-white border-2 border-[#00B4D8]/30 text-[#0F4C5C] font-semibold px-8 py-4 rounded-xl shadow-md">
+                <Bot size={22} className="text-[#00B4D8]" />
+                Cliquez sur l'icone chat en bas a droite
+              </div>
+              <a
+                href={generateWhatsAppLink(whatsappMessage)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-slate-500 hover:text-emerald-600 font-medium transition-colors"
+              >
+                <MessageCircle size={20} />
+                ou WhatsApp directement
+              </a>
+            </div>
           </div>
         </div>
       </section>
