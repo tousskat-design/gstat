@@ -1,0 +1,140 @@
+name: Verify gstat deployment prerequisites
+
+on:
+  push:
+    branches:
+      - main
+      - codex/gstatlab-deployment-20261016
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gstat-readiness-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: TypeScript and production compilation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out gstat
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Set up Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Check TypeScript
+        run: npm run typecheck
+      - name: Compile the application
+        run: npm run build
+      - name: Record compilation result
+        run: |
+          cat >> "$GITHUB_STEP_SUMMARY" <<'SUMMARY'
+          ## Compilation de gstat
+          TypeScript et compilation Vite : reussis.
+
+          Cette compilation ne valide pas les parametres Supabase et ne publie aucun fichier sur le VPS.
+          SUMMARY
+
+  configuration:
+    name: Domain and configuration availability
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Check prerequisites without server changes
+        env:
+          GSTAT_SSH_HOST: ${{ secrets.GSTAT_SSH_HOST || vars.GSTAT_SSH_HOST }}
+          GSTAT_SSH_USER: ${{ secrets.GSTAT_SSH_USER || vars.GSTAT_SSH_USER }}
+          GSTAT_SSH_PORT: ${{ secrets.GSTAT_SSH_PORT || vars.GSTAT_SSH_PORT || '22' }}
+          GSTAT_SSH_PRIVATE_KEY: ${{ secrets.GSTAT_SSH_PRIVATE_KEY }}
+          GSTAT_SSH_KNOWN_HOSTS: ${{ secrets.GSTAT_SSH_KNOWN_HOSTS }}
+          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL || vars.VITE_SUPABASE_URL }}
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY || vars.VITE_SUPABASE_ANON_KEY }}
+        run: |
+          python3 - <<'PY'
+          import ipaddress
+          import os
+          import socket
+          import sys
+          from pathlib import Path
+
+          required = (
+              "GSTAT_SSH_HOST",
+              "GSTAT_SSH_USER",
+              "GSTAT_SSH_PRIVATE_KEY",
+              "GSTAT_SSH_KNOWN_HOSTS",
+              "VITE_SUPABASE_URL",
+              "VITE_SUPABASE_ANON_KEY",
+          )
+          missing = [name for name in required if not os.environ.get(name, "").strip()]
+          lines = [
+              "## Verification avant publication",
+              "",
+              "| Parametre | Etat |",
+              "| --- | --- |",
+          ]
+          for name in required:
+              status = "absent" if name in missing else "present"
+              lines.append(f"| {name} | {status} |")
+          lines.extend((
+              "",
+              "Le port SSH configure est utilise uniquement pour verifier son format ; aucune connexion SSH n'est tentee.",
+              "La presence d'une valeur ne prouve pas que l'acces SSH ou Supabase fonctionne.",
+              "",
+          ))
+
+          port = os.environ.get("GSTAT_SSH_PORT", "22")
+          port_valid = port.isascii() and port.isdecimal() and 1 <= int(port) <= 65535
+          lines.append("Port SSH : " + ("format valide." if port_valid else "format invalide."))
+
+          socket.setdefaulttimeout(8)
+          def addresses(host):
+              try:
+                  return {
+                      str(ipaddress.ip_address(item[4][0]))
+                      for item in socket.getaddrinfo(host, 443, type=socket.SOCK_STREAM)
+                  }
+              except (OSError, ValueError):
+                  return set()
+
+          domain_addresses = addresses("gstatlab.org")
+          lines.append("")
+          lines.append("Adresses publiques observees pour gstatlab.org :")
+          if domain_addresses:
+              lines.extend(f"- {address}" for address in sorted(domain_addresses))
+          else:
+              lines.append("- Resolution non confirmee depuis le runner GitHub.")
+
+          host = os.environ.get("GSTAT_SSH_HOST", "").strip()
+          host_addresses = addresses(host) if host else set()
+          direct_match = bool(domain_addresses.intersection(host_addresses))
+          if host:
+              lines.append("")
+              lines.append(
+                  "Correspondance directe domaine/VPS : confirmee."
+                  if direct_match
+                  else "Correspondance directe domaine/VPS : non confirmee ; une verification supplementaire est requise si un proxy est utilise."
+              )
+
+          lines.extend((
+              "",
+              "Cette verification ne modifie ni les DNS, ni SCEA, ni le VPS.",
+              "Aucun deploiement n'est execute par ce workflow.",
+          ))
+          summary = "\n".join(lines) + "\n"
+          with Path(os.environ["GITHUB_STEP_SUMMARY"]).open("a", encoding="utf-8") as handle:
+              handle.write(summary)
+          print(summary)
+          if missing or not port_valid or not direct_match:
+              print("Prerequis incomplets ; consulter le resume du workflow. Aucune valeur de secret n'est affichee.")
+              sys.exit(1)
+          print("Prerequis renseignes et pointage direct observe ; authentification et publication restent a verifier.")
+          PY

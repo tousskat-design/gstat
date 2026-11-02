@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Clock, BarChart2, Calendar, ArrowRight, CheckCircle2, Users, Award, BookOpen, Cpu } from 'lucide-react';
+import { BarChart2, Calendar, ArrowRight, CheckCircle2, Users, Award, BookOpen, Cpu } from 'lucide-react';
 import { CTASection } from '../components/CTASection';
 import { PageHero } from '../components/PageHero';
 
