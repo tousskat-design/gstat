@@ -15,7 +15,7 @@ const offers = [
     title: 'Système MEAL Digital',
     subtitle: 'IT + Bureau d\'Études',
     pillar: 'IT + Études',
-    accent: '#5E8FA3',
+    accent: '#0891B2',
     image: 'https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=800',
     deliverables: [
       'Plateforme de collecte personnalisée (web + mobile)',
@@ -33,7 +33,7 @@ const offers = [
     title: 'Tableau de Bord Décisionnel',
     subtitle: 'IT + Innovation',
     pillar: 'IT + Innovation',
-    accent: '#C08B52',
+    accent: '#E8A13D',
     image: 'https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=800',
     deliverables: [
       'Conception tableau de bord KPI personnalisé',
@@ -51,7 +51,7 @@ const offers = [
     title: "Système d'Évaluation & Qualité",
     subtitle: "Bureau d'Études",
     pillar: 'Études',
-    accent: '#C98B8B',
+    accent: '#E86A5C',
     image: 'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800',
     deliverables: [
       "Méthodologie d'évaluation rigoureuse",
@@ -69,7 +69,7 @@ const offers = [
     title: 'Collecte de Données Terrain',
     subtitle: 'Capture de données mobile-first',
     pillar: 'IT',
-    accent: '#6B9E8F',
+    accent: '#27A983',
     image: 'https://images.pexels.com/photos/1181467/pexels-photo-1181467.jpeg?auto=compress&cs=tinysrgb&w=800',
     deliverables: [
       'Formulaires mobiles personnalisés (Android/iOS)',
@@ -87,7 +87,7 @@ const offers = [
     title: 'Modernisation de Base de Données',
     subtitle: 'Transformation système legacy',
     pillar: 'IT',
-    accent: '#5E8FA3',
+    accent: '#0891B2',
     image: 'https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&cs=tinysrgb&w=800',
     deliverables: [
       'Audit du système actuel',
@@ -105,7 +105,7 @@ const offers = [
     title: 'Solution Personnalisée',
     subtitle: 'Votre défi unique',
     pillar: 'Custom',
-    accent: '#C08B52',
+    accent: '#E8A13D',
     image: 'https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=800',
     deliverables: [
       'Session de diagnostic du problème',
@@ -137,7 +137,7 @@ export function Offers() {
         title={
           <>
             Packages structurés.{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5E8FA3] via-[#C08B52] to-[#C98B8B] animate-gradient">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0891B2] via-[#E8A13D] to-[#E86A5C] animate-gradient">
               Résultats mesurables.
             </span>
           </>
@@ -147,7 +147,7 @@ export function Offers() {
       />
 
       <section className="section-padding bg-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#C08B52]/3 rounded-full filter blur-[120px] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#E8A13D]/3 rounded-full filter blur-[120px] pointer-events-none" />
 
         <div className="container-custom relative z-10">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -159,11 +159,11 @@ export function Offers() {
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.08 }}
                 className={`group relative rounded-3xl overflow-hidden border shadow-md hover:shadow-2xl transition-all duration-500 hover:-translate-y-2 bg-white ${
-                  offer.featured ? 'border-[#5E8FA3]/40 ring-2 ring-[#5E8FA3]/20' : 'border-slate-100'
+                  offer.featured ? 'border-[#0891B2]/40 ring-2 ring-[#0891B2]/20' : 'border-slate-100'
                 }`}
               >
                 {offer.featured && (
-                  <div className="absolute top-0 left-0 right-0 z-10 bg-gradient-to-r from-[#5E8FA3] to-[#0F4C5C] text-white text-center text-xs font-bold py-2 tracking-widest uppercase">
+                  <div className="absolute top-0 left-0 right-0 z-10 bg-gradient-to-r from-[#0891B2] to-[#0F4C5C] text-white text-center text-xs font-bold py-2 tracking-widest uppercase">
                     Plus populaire
                   </div>
                 )}
@@ -238,7 +238,7 @@ export function Offers() {
       </section>
 
       <section className="section-padding bg-slate-50 relative overflow-hidden">
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#5E8FA3]/4 rounded-full filter blur-[100px] pointer-events-none" />
+        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-[#0891B2]/4 rounded-full filter blur-[100px] pointer-events-none" />
 
         <div className="container-custom relative z-10">
           <motion.div
@@ -249,7 +249,7 @@ export function Offers() {
           >
             <h2 className="text-4xl md:text-5xl font-extrabold text-[#0F4C5C] font-display">
               Ce qui est inclus dans{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5E8FA3] to-[#C08B52]">chaque offre</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0891B2] to-[#E8A13D]">chaque offre</span>
             </h2>
           </motion.div>
 
@@ -263,7 +263,7 @@ export function Offers() {
                 transition={{ delay: index * 0.08 }}
                 className="flex items-start gap-4 p-6 bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 group"
               >
-                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0F4C5C] to-[#5E8FA3] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform shadow-lg">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-[#0F4C5C] to-[#0891B2] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform shadow-lg">
                   <item.icon size={22} className="text-white" />
                 </div>
                 <div>

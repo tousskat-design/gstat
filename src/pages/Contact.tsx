@@ -322,13 +322,13 @@ export function Contact() {
       <section className="section-padding bg-slate-50">
         <div className="container-custom">
           <div className="max-w-4xl mx-auto text-center">
-            <div className="inline-flex items-center gap-2 bg-[#5E8FA3]/10 border border-[#5E8FA3]/20 rounded-full px-5 py-2 mb-6">
-              <Sparkles size={16} className="text-[#5E8FA3]" />
+            <div className="inline-flex items-center gap-2 bg-[#0891B2]/10 border border-[#0891B2]/20 rounded-full px-5 py-2 mb-6">
+              <Sparkles size={16} className="text-[#0891B2]" />
               <span className="text-[#0F4C5C] text-xs font-bold tracking-widest uppercase">Assistant Intelligent</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-bold mb-6 text-[#0F4C5C] font-display">
               Discutez avec notre{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5E8FA3] to-[#C08B52]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0891B2] to-[#E8A13D]">
                 assistant IA
               </span>
             </h2>
@@ -336,8 +336,8 @@ export function Contact() {
               Notre assistant intelligent est disponible 24/7 en bas a droite de chaque page. Il repond instantanement sur nos services, offres, formations, et peut capter vos coordonnees pour un rappel.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-              <div className="inline-flex items-center gap-3 bg-white border-2 border-[#5E8FA3]/30 text-[#0F4C5C] font-semibold px-8 py-4 rounded-xl shadow-md">
-                <Bot size={22} className="text-[#5E8FA3]" />
+              <div className="inline-flex items-center gap-3 bg-white border-2 border-[#0891B2]/30 text-[#0F4C5C] font-semibold px-8 py-4 rounded-xl shadow-md">
+                <Bot size={22} className="text-[#0891B2]" />
                 Cliquez sur l'icone chat en bas a droite
               </div>
               <a

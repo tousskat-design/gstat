@@ -14,8 +14,8 @@ const pillars = [
     title: 'Prestations de Services Informatiques',
     subtitle: 'Concevoir des systèmes digitaux robustes',
     description: "Nous développons des logiciels, bases de données, plateformes, APIs et systèmes d'information qui structurent vos opérations et automatisent vos processus.",
-    gradient: 'from-[#0F4C5C] via-[#5E8FA3] to-[#0F4C5C]',
-    accent: '#5E8FA3',
+    gradient: 'from-[#0F4C5C] via-[#0891B2] to-[#0F4C5C]',
+    accent: '#0891B2',
     image: 'https://images.pexels.com/photos/1148820/pexels-photo-1148820.jpeg?auto=compress&cs=tinysrgb&w=1920',
     services: [
       {
@@ -47,8 +47,8 @@ const pillars = [
     title: "Bureau d'Études & Évaluations",
     subtitle: 'Produire des insights et évaluations fiables',
     description: "Nous réalisons des études statistiques, systèmes MEAL, évaluations baseline/endline, enquêtes et audits de qualité pour éclairer vos décisions stratégiques.",
-    gradient: 'from-[#5E8FA3] via-[#C08B52] to-[#5E8FA3]',
-    accent: '#C08B52',
+    gradient: 'from-[#0891B2] via-[#E8A13D] to-[#0891B2]',
+    accent: '#E8A13D',
     image: 'https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=1920',
     services: [
       {
@@ -80,8 +80,8 @@ const pillars = [
     title: 'Innovation & Transformation Digitale',
     subtitle: 'Transformer les opérations par des systèmes intelligents',
     description: "Nous intégrons l'IA, automatisons les processus, construisons des systèmes de décision et accompagnons votre transformation digitale complète.",
-    gradient: 'from-[#C98B8B] via-[#C08B52] to-[#C98B8B]',
-    accent: '#C98B8B',
+    gradient: 'from-[#E86A5C] via-[#E8A13D] to-[#E86A5C]',
+    accent: '#E86A5C',
     image: 'https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=1920',
     services: [
       {
@@ -119,8 +119,8 @@ const starlinkFeatures = [
 const maintenanceTypes = [
   {
     type: 'Préventive',
-    color: 'from-[#6B9E8F] to-[#5E8FA3]',
-    accent: '#6B9E8F',
+    color: 'from-[#27A983] to-[#0891B2]',
+    accent: '#27A983',
     icon: Shield,
     image: 'https://images.pexels.com/photos/257736/pexels-photo-257736.jpeg?auto=compress&cs=tinysrgb&w=1200',
     tagline: "Anticiper avant que ça tombe en panne",
@@ -137,8 +137,8 @@ const maintenanceTypes = [
   },
   {
     type: 'Curative',
-    color: 'from-[#BD7A3F] to-[#A97070]',
-    accent: '#BD7A3F',
+    color: 'from-[#D9822B] to-[#C94F44]',
+    accent: '#D9822B',
     icon: Wrench,
     image: 'https://images.pexels.com/photos/1216544/pexels-photo-1216544.jpeg?auto=compress&cs=tinysrgb&w=1200',
     tagline: 'Intervention rapide, retour à la normale',
@@ -169,9 +169,9 @@ export function Services() {
         </div>
 
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <div className="absolute top-10 left-10 w-[500px] h-[500px] bg-[#5E8FA3] rounded-full mix-blend-multiply filter blur-[120px] opacity-20 animate-blob" />
-          <div className="absolute bottom-10 right-20 w-[400px] h-[400px] bg-[#C08B52] rounded-full mix-blend-multiply filter blur-[100px] opacity-15 animate-blob animation-delay-2000" />
-          <div className="absolute top-1/2 left-1/2 w-[300px] h-[300px] bg-[#C98B8B] rounded-full mix-blend-multiply filter blur-[80px] opacity-10 animate-blob animation-delay-4000" />
+          <div className="absolute top-10 left-10 w-[500px] h-[500px] bg-[#0891B2] rounded-full mix-blend-multiply filter blur-[120px] opacity-20 animate-blob" />
+          <div className="absolute bottom-10 right-20 w-[400px] h-[400px] bg-[#E8A13D] rounded-full mix-blend-multiply filter blur-[100px] opacity-15 animate-blob animation-delay-2000" />
+          <div className="absolute top-1/2 left-1/2 w-[300px] h-[300px] bg-[#E86A5C] rounded-full mix-blend-multiply filter blur-[80px] opacity-10 animate-blob animation-delay-4000" />
         </div>
 
         <div className="container-custom relative z-10 py-32">
@@ -187,13 +187,13 @@ export function Services() {
               transition={{ delay: 0.2 }}
               className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-6 py-2 mb-8"
             >
-              <span className="w-2 h-2 rounded-full bg-[#5E8FA3] animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-[#0891B2] animate-pulse" />
               <span className="text-white/80 text-sm font-semibold tracking-widest uppercase">Nos Services</span>
             </motion.div>
 
             <h1 className="text-5xl md:text-6xl lg:text-7xl font-extrabold mb-8 text-white leading-tight font-display">
               Nos{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5E8FA3] via-[#C08B52] to-[#C98B8B] animate-gradient">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0891B2] via-[#E8A13D] to-[#E86A5C] animate-gradient">
                 5 Piliers
               </span>
               <br />de l&apos;Excellence
@@ -237,7 +237,7 @@ export function Services() {
                   </div>
                   <div>
                     <h2 className="text-3xl md:text-4xl font-extrabold mb-3 font-display">{pillar.title}</h2>
-                    <p className="text-lg font-bold mb-3 text-[#E3CDA9]">{pillar.subtitle}</p>
+                    <p className="text-lg font-bold mb-3 text-[#F8D48A]">{pillar.subtitle}</p>
                     <p className="text-base text-white/90 leading-relaxed max-w-3xl">{pillar.description}</p>
                   </div>
                 </div>
@@ -270,12 +270,12 @@ export function Services() {
                         <div className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-1">Problème</div>
                         <p className="text-slate-600 text-sm leading-relaxed">{service.problem}</p>
                       </div>
-                      <div className="pl-4 border-l-2 border-[#5E8FA3]/60">
-                        <div className="text-xs font-bold text-[#5E8FA3] uppercase tracking-wider mb-1">Solution</div>
+                      <div className="pl-4 border-l-2 border-[#0891B2]/60">
+                        <div className="text-xs font-bold text-[#0891B2] uppercase tracking-wider mb-1">Solution</div>
                         <p className="text-slate-700 text-sm font-medium leading-relaxed">{service.solution}</p>
                       </div>
-                      <div className="pl-4 border-l-2 border-[#C08B52]/60">
-                        <div className="text-xs font-bold text-[#C08B52] uppercase tracking-wider mb-1">Impact</div>
+                      <div className="pl-4 border-l-2 border-[#E8A13D]/60">
+                        <div className="text-xs font-bold text-[#E8A13D] uppercase tracking-wider mb-1">Impact</div>
                         <p className="text-slate-700 text-sm font-bold leading-relaxed">{service.impact}</p>
                       </div>
                     </div>
@@ -297,8 +297,8 @@ export function Services() {
           <div className="absolute inset-0 bg-gradient-to-br from-[#030f12]/95 via-[#0F4C5C]/80 to-[#030f12]/95" />
         </div>
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#5E8FA3] rounded-full filter blur-[150px] opacity-10 animate-blob" />
-          <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-[#C08B52] rounded-full filter blur-[120px] opacity-10 animate-blob animation-delay-2000" />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#0891B2] rounded-full filter blur-[150px] opacity-10 animate-blob" />
+          <div className="absolute bottom-0 right-1/4 w-80 h-80 bg-[#E8A13D] rounded-full filter blur-[120px] opacity-10 animate-blob animation-delay-2000" />
         </div>
 
         <div className="container-custom relative z-10">
@@ -309,13 +309,13 @@ export function Services() {
               viewport={{ once: true }}
               className="text-center mb-16"
             >
-              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-[#5E8FA3]/40 rounded-full px-6 py-2 mb-6">
-                <Satellite size={16} className="text-[#5E8FA3]" />
-                <span className="text-[#5E8FA3] text-sm font-bold tracking-widest uppercase">Nouveau Service</span>
+              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-[#0891B2]/40 rounded-full px-6 py-2 mb-6">
+                <Satellite size={16} className="text-[#0891B2]" />
+                <span className="text-[#0891B2] text-sm font-bold tracking-widest uppercase">Nouveau Service</span>
               </div>
               <h2 className="text-4xl md:text-5xl font-extrabold text-white mb-6 font-display">
                 Vente &amp; Installation{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5E8FA3] to-[#C08B52]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0891B2] to-[#E8A13D]">
                   Kits Starlink
                 </span>
               </h2>
@@ -343,7 +343,7 @@ export function Services() {
                       {['Kit Standard', 'Kit Business', 'Outils Installation'].map((tag) => (
                         <span
                           key={tag}
-                          className="bg-[#5E8FA3]/20 border border-[#5E8FA3]/40 text-[#5E8FA3] text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm"
+                          className="bg-[#0891B2]/20 border border-[#0891B2]/40 text-[#0891B2] text-xs font-bold px-3 py-1 rounded-full backdrop-blur-sm"
                         >
                           {tag}
                         </span>
@@ -391,9 +391,9 @@ export function Services() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
-                    className="flex items-start gap-5 group p-5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-[#5E8FA3]/40 hover:bg-white/8 transition-all duration-300"
+                    className="flex items-start gap-5 group p-5 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-[#0891B2]/40 hover:bg-white/8 transition-all duration-300"
                   >
-                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[#5E8FA3] to-[#0F4C5C] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-lg">
+                    <div className="w-14 h-14 rounded-xl bg-gradient-to-br from-[#0891B2] to-[#0F4C5C] flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform duration-300 shadow-lg">
                       <feat.icon size={26} className="text-white" />
                     </div>
                     <div>
@@ -406,7 +406,7 @@ export function Services() {
                 <div className="pt-4">
                   <a
                     href="/contact"
-                    className="inline-flex items-center gap-3 bg-gradient-to-r from-[#5E8FA3] to-[#0F4C5C] hover:from-[#4A7A8C] hover:to-[#0F4C5C] text-white font-bold px-8 py-4 rounded-xl transition-all duration-300 shadow-xl transform hover:scale-105 group"
+                    className="inline-flex items-center gap-3 bg-gradient-to-r from-[#0891B2] to-[#0F4C5C] hover:from-[#067A94] hover:to-[#0F4C5C] text-white font-bold px-8 py-4 rounded-xl transition-all duration-300 shadow-xl transform hover:scale-105 group"
                   >
                     Commander un Kit Starlink
                     <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
@@ -428,9 +428,9 @@ export function Services() {
               ].map((stat, i) => (
                 <div
                   key={i}
-                  className="text-center p-8 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-[#C08B52]/40 transition-all duration-300 group"
+                  className="text-center p-8 rounded-2xl border border-white/10 bg-white/5 backdrop-blur-sm hover:border-[#E8A13D]/40 transition-all duration-300 group"
                 >
-                  <stat.icon size={32} className="text-[#C08B52] mx-auto mb-3 group-hover:scale-110 transition-transform" />
+                  <stat.icon size={32} className="text-[#E8A13D] mx-auto mb-3 group-hover:scale-110 transition-transform" />
                   <div className="text-4xl font-extrabold text-white mb-2">{stat.value}</div>
                   <div className="text-white/60 text-sm">{stat.label}</div>
                 </div>
@@ -455,11 +455,11 @@ export function Services() {
               </div>
               <h2 className="text-4xl md:text-5xl font-extrabold text-[#0F4C5C] mb-6 font-display">
                 Maintenance{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#6B9E8F] to-[#5E8FA3]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#27A983] to-[#0891B2]">
                   Préventive
                 </span>{' '}
                 &amp;{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#BD7A3F] to-[#A97070]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#D9822B] to-[#C94F44]">
                   Curative
                 </span>
               </h2>
@@ -555,8 +555,8 @@ export function Services() {
               <div className="relative z-10 p-10 md:p-14 flex flex-col md:flex-row items-center justify-between gap-8">
                 <div>
                   <div className="flex items-center gap-3 mb-4">
-                    <AlertCircle size={24} className="text-[#C08B52]" />
-                    <span className="text-[#C08B52] font-bold uppercase tracking-wider text-sm">Contrats de Maintenance</span>
+                    <AlertCircle size={24} className="text-[#E8A13D]" />
+                    <span className="text-[#E8A13D] font-bold uppercase tracking-wider text-sm">Contrats de Maintenance</span>
                   </div>
                   <h3 className="text-3xl font-extrabold text-white mb-3 font-display">
                     Souscrivez à un contrat annuel
@@ -567,7 +567,7 @@ export function Services() {
                 </div>
                 <a
                   href="/contact"
-                  className="flex-shrink-0 inline-flex items-center gap-3 bg-gradient-to-r from-[#C08B52] to-[#C98B8B] hover:from-[#A8763F] hover:to-[#A97070] text-white font-bold px-8 py-4 rounded-xl transition-all duration-300 shadow-xl transform hover:scale-105 group"
+                  className="flex-shrink-0 inline-flex items-center gap-3 bg-gradient-to-r from-[#E8A13D] to-[#E86A5C] hover:from-[#C87F1B] hover:to-[#C94F44] text-white font-bold px-8 py-4 rounded-xl transition-all duration-300 shadow-xl transform hover:scale-105 group"
                 >
                   Demander un devis
                   <ArrowRight size={20} className="group-hover:translate-x-1 transition-transform" />
@@ -578,7 +578,7 @@ export function Services() {
         </div>
       </section>
 
-      <section className="section-padding bg-gradient-to-br from-[#0F4C5C] via-[#5E8FA3]/20 to-[#0F4C5C] text-white relative overflow-hidden">
+      <section className="section-padding bg-gradient-to-br from-[#0F4C5C] via-[#0891B2]/20 to-[#0F4C5C] text-white relative overflow-hidden">
         <div className="absolute inset-0 opacity-5">
           <div
             className="absolute top-0 left-0 w-full h-full"
@@ -613,13 +613,13 @@ export function Services() {
                   transition={{ delay: index * 0.1 }}
                   className="relative group"
                 >
-                  <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 group-hover:border-[#C08B52]/50 transition-all duration-300 group-hover:bg-white/10 h-full">
-                    <div className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-[#C08B52] to-[#C98B8B] mb-4 font-display">{phase.step}</div>
-                    <h3 className="text-xl font-bold mb-3 group-hover:text-[#C08B52] transition-colors">{phase.title}</h3>
+                  <div className="bg-white/5 backdrop-blur-sm rounded-2xl p-8 border border-white/10 group-hover:border-[#E8A13D]/50 transition-all duration-300 group-hover:bg-white/10 h-full">
+                    <div className="text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-[#E8A13D] to-[#E86A5C] mb-4 font-display">{phase.step}</div>
+                    <h3 className="text-xl font-bold mb-3 group-hover:text-[#E8A13D] transition-colors">{phase.title}</h3>
                     <p className="text-white/75 group-hover:text-white transition-colors text-sm">{phase.description}</p>
                   </div>
                   {index < 3 && (
-                    <div className="hidden md:block absolute top-1/2 -right-3 w-6 h-0.5 bg-gradient-to-r from-[#C08B52] to-transparent" />
+                    <div className="hidden md:block absolute top-1/2 -right-3 w-6 h-0.5 bg-gradient-to-r from-[#E8A13D] to-transparent" />
                   )}
                 </motion.div>
               ))}

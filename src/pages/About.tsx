@@ -11,12 +11,12 @@ const heroSlides = [
 ];
 
 const principles = [
-  { icon: Target, title: "Problème d'abord", description: 'Nous commençons par votre goulot décisionnel, pas par la technologie.', accent: '#5E8FA3' },
-  { icon: Users, title: "Propriété d'équipe", description: 'Votre équipe possède le système. Nous transférons les connaissances, ne créons pas la dépendance.', accent: '#C08B52' },
-  { icon: TrendingUp, title: 'Impact mesurable', description: 'Chaque système génère un ROI quantifiable dans des délais définis.', accent: '#C98B8B' },
-  { icon: Lightbulb, title: 'Innovation ancrée', description: "Nous utilisons une technologie éprouvée adaptée à votre réalité opérationnelle.", accent: '#6B9E8F' },
-  { icon: Award, title: 'Obsédé de qualité', description: 'La qualité des données est la fondation. Les mauvaises données tuent les bonnes décisions.', accent: '#5E8FA3' },
-  { icon: Globe, title: 'Conscient du contexte', description: 'Systèmes conçus pour les contraintes du monde réel, pas les conditions idéales.', accent: '#C08B52' },
+  { icon: Target, title: "Problème d'abord", description: 'Nous commençons par votre goulot décisionnel, pas par la technologie.', accent: '#0891B2' },
+  { icon: Users, title: "Propriété d'équipe", description: 'Votre équipe possède le système. Nous transférons les connaissances, ne créons pas la dépendance.', accent: '#E8A13D' },
+  { icon: TrendingUp, title: 'Impact mesurable', description: 'Chaque système génère un ROI quantifiable dans des délais définis.', accent: '#E86A5C' },
+  { icon: Lightbulb, title: 'Innovation ancrée', description: "Nous utilisons une technologie éprouvée adaptée à votre réalité opérationnelle.", accent: '#27A983' },
+  { icon: Award, title: 'Obsédé de qualité', description: 'La qualité des données est la fondation. Les mauvaises données tuent les bonnes décisions.', accent: '#0891B2' },
+  { icon: Globe, title: 'Conscient du contexte', description: 'Systèmes conçus pour les contraintes du monde réel, pas les conditions idéales.', accent: '#E8A13D' },
 ];
 
 const techExpertise = [
@@ -45,7 +45,7 @@ export function About() {
         title={
           <>
             Architectes de systèmes,{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5E8FA3] via-[#C08B52] to-[#C98B8B] animate-gradient">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0891B2] via-[#E8A13D] to-[#E86A5C] animate-gradient">
               pas constructeurs d&apos;outils
             </span>
           </>
@@ -55,7 +55,7 @@ export function About() {
       />
 
       <section className="section-padding bg-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#5E8FA3]/3 rounded-full filter blur-[120px] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#0891B2]/3 rounded-full filter blur-[120px] pointer-events-none" />
 
         <div className="container-custom relative z-10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
@@ -70,7 +70,7 @@ export function About() {
               </div>
               <h2 className="text-4xl md:text-5xl font-extrabold mb-6 text-[#0F4C5C] font-display leading-tight">
                 Transformer les données en{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5E8FA3] to-[#C08B52]">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0891B2] to-[#E8A13D]">
                   intelligence stratégique
                 </span>
               </h2>
@@ -85,7 +85,7 @@ export function About() {
                   { label: 'Durables', desc: "Les équipes possèdent le système, n'en dépendent pas" },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-4 group">
-                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0F4C5C] to-[#5E8FA3] flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform">
+                    <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#0F4C5C] to-[#0891B2] flex items-center justify-center flex-shrink-0 shadow-lg group-hover:scale-110 transition-transform">
                       <CheckCircle2 size={20} className="text-white" />
                     </div>
                     <div>
@@ -110,31 +110,31 @@ export function About() {
                   className="w-full h-full object-cover"
                   style={{ minHeight: 480 }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-br from-[#0F4C5C]/92 via-[#0F4C5C]/80 to-[#5E8FA3]/70" />
+                <div className="absolute inset-0 bg-gradient-to-br from-[#0F4C5C]/92 via-[#0F4C5C]/80 to-[#0891B2]/70" />
                 <div className="absolute inset-0 flex flex-col justify-end p-10 text-white">
                   <h3 className="text-3xl font-extrabold mb-6 font-display">Nous servons</h3>
                   <ul className="space-y-3">
                     {['ONGs internationales', 'Agences des Nations Unies', 'Ministères gouvernementaux', 'Organisations du secteur privé', 'Institutions de recherche'].map((item, i) => (
                       <li key={i} className="flex items-center gap-3">
-                        <ArrowRight size={16} className="text-[#5E8FA3] flex-shrink-0" />
+                        <ArrowRight size={16} className="text-[#0891B2] flex-shrink-0" />
                         <span className="text-white/90 font-medium">{item}</span>
                       </li>
                     ))}
                   </ul>
                   <div className="mt-8 pt-8 border-t border-white/20 grid grid-cols-2 gap-6">
                     <div>
-                      <div className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#C08B52] to-[#C98B8B]">15+</div>
+                      <div className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#E8A13D] to-[#E86A5C]">15+</div>
                       <div className="text-white/75 text-sm mt-1">Pays à travers l'Afrique</div>
                     </div>
                     <div>
-                      <div className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#5E8FA3] to-[#C08B52]">50+</div>
+                      <div className="text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-[#0891B2] to-[#E8A13D]">50+</div>
                       <div className="text-white/75 text-sm mt-1">Systèmes déployés</div>
                     </div>
                   </div>
                 </div>
               </div>
 
-              <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-[#C08B52] to-[#C98B8B] rounded-3xl flex items-center justify-center shadow-2xl rotate-6">
+              <div className="absolute -top-6 -right-6 w-32 h-32 bg-gradient-to-br from-[#E8A13D] to-[#E86A5C] rounded-3xl flex items-center justify-center shadow-2xl rotate-6">
                 <div className="text-center -rotate-6">
                   <div className="text-3xl font-black text-white">95%</div>
                   <div className="text-white/80 text-xs font-bold">Réussite</div>
@@ -147,9 +147,9 @@ export function About() {
 
       <section className="section-padding bg-[#030f12] text-white relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#5E8FA3] rounded-full filter blur-[150px] opacity-8 animate-blob" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#C98B8B] rounded-full filter blur-[120px] opacity-6 animate-blob animation-delay-2000" />
-          <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(94,143,163,0.06) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#0891B2] rounded-full filter blur-[150px] opacity-8 animate-blob" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#E86A5C] rounded-full filter blur-[120px] opacity-6 animate-blob animation-delay-2000" />
+          <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(8,145,178,0.06) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
         </div>
 
         <div className="container-custom relative z-10">
@@ -160,12 +160,12 @@ export function About() {
             className="text-center mb-16"
           >
             <div className="inline-flex items-center gap-2 bg-white/8 border border-white/15 rounded-full px-5 py-2 mb-6">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#C08B52]" />
+              <span className="w-1.5 h-1.5 rounded-full bg-[#E8A13D]" />
               <span className="text-white/70 text-xs font-bold tracking-widest uppercase">Ce qui nous définit</span>
             </div>
             <h2 className="text-4xl md:text-5xl font-extrabold font-display">
               Principes{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5E8FA3] to-[#C08B52]">
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0891B2] to-[#E8A13D]">
                 fondamentaux
               </span>
             </h2>
@@ -200,7 +200,7 @@ export function About() {
       </section>
 
       <section className="section-padding bg-slate-50 relative overflow-hidden">
-        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#C08B52]/4 rounded-full filter blur-[100px] pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-[#E8A13D]/4 rounded-full filter blur-[100px] pointer-events-none" />
 
         <div className="container-custom relative z-10">
           <motion.div
@@ -211,14 +211,14 @@ export function About() {
           >
             <h2 className="text-4xl md:text-5xl font-extrabold text-[#0F4C5C] font-display">
               Notre{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5E8FA3] to-[#C08B52]">expertise</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0891B2] to-[#E8A13D]">expertise</span>
             </h2>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
             {[
-              { label: 'Technique', color: '#5E8FA3', items: techExpertise, letter: 'T' },
-              { label: 'Sectorielle', color: '#C08B52', items: sectorExpertise, letter: 'S' },
+              { label: 'Technique', color: '#0891B2', items: techExpertise, letter: 'T' },
+              { label: 'Sectorielle', color: '#E8A13D', items: sectorExpertise, letter: 'S' },
             ].map((col, ci) => (
               <motion.div
                 key={ci}

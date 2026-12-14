@@ -73,11 +73,11 @@ export function PageHero({ badge, title, subtitle, slides, height = 'min-h-[72vh
       </AnimatePresence>
 
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-10 left-0 w-[500px] h-[500px] bg-[#5E8FA3] rounded-full mix-blend-multiply filter blur-[160px] opacity-12 animate-blob" />
-        <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#C08B52] rounded-full mix-blend-multiply filter blur-[130px] opacity-10 animate-blob animation-delay-2000" />
+        <div className="absolute top-10 left-0 w-[500px] h-[500px] bg-[#0891B2] rounded-full mix-blend-multiply filter blur-[160px] opacity-12 animate-blob" />
+        <div className="absolute bottom-0 right-0 w-[400px] h-[400px] bg-[#E8A13D] rounded-full mix-blend-multiply filter blur-[130px] opacity-10 animate-blob animation-delay-2000" />
         <div
           className="absolute inset-0"
-          style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(94,143,163,0.07) 1px, transparent 0)', backgroundSize: '44px 44px' }}
+          style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(8,145,178,0.07) 1px, transparent 0)', backgroundSize: '44px 44px' }}
         />
       </div>
 
@@ -93,10 +93,10 @@ export function PageHero({ badge, title, subtitle, slides, height = 'min-h-[72vh
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.15 }}
-              className="inline-flex items-center gap-2 bg-white/8 backdrop-blur-md border border-[#5E8FA3]/35 rounded-full px-6 py-2.5 mb-8"
+              className="inline-flex items-center gap-2 bg-white/8 backdrop-blur-md border border-[#0891B2]/35 rounded-full px-6 py-2.5 mb-8"
             >
-              <span className="w-2 h-2 rounded-full bg-[#5E8FA3] animate-pulse" />
-              <span className="text-[#5E8FA3] text-xs font-bold tracking-[0.2em] uppercase">{badge}</span>
+              <span className="w-2 h-2 rounded-full bg-[#0891B2] animate-pulse" />
+              <span className="text-[#0891B2] text-xs font-bold tracking-[0.2em] uppercase">{badge}</span>
             </motion.div>
           )}
 
@@ -126,7 +126,7 @@ export function PageHero({ badge, title, subtitle, slides, height = 'min-h-[72vh
                 onClick={() => go(i)}
                 className={`transition-all duration-300 rounded-full ${
                   i === current
-                    ? 'w-8 h-2 bg-[#5E8FA3]'
+                    ? 'w-8 h-2 bg-[#0891B2]'
                     : 'w-2 h-2 bg-white/35 hover:bg-white/60'
                 }`}
                 aria-label={s.label}

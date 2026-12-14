@@ -251,12 +251,12 @@ export function ChatBox() {
             whileTap={{ scale: 0.92 }}
             aria-label="Ouvrir le chat"
           >
-            <div className="absolute inset-0 bg-gradient-to-br from-[#5E8FA3] to-[#0F4C5C] rounded-full blur-md opacity-60 group-hover:opacity-90 transition-opacity" />
-            <div className="relative w-16 h-16 bg-gradient-to-br from-[#5E8FA3] to-[#0F4C5C] rounded-full shadow-2xl flex items-center justify-center border-2 border-white/20">
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#5E8FA3] to-[#0F4C5C] animate-pulse-glow opacity-40" />
+            <div className="absolute inset-0 bg-gradient-to-br from-[#0891B2] to-[#0F4C5C] rounded-full blur-md opacity-60 group-hover:opacity-90 transition-opacity" />
+            <div className="relative w-16 h-16 bg-gradient-to-br from-[#0891B2] to-[#0F4C5C] rounded-full shadow-2xl flex items-center justify-center border-2 border-white/20">
+              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-[#0891B2] to-[#0F4C5C] animate-pulse-glow opacity-40" />
               <MessageSquareText size={26} className="text-white relative z-10" />
               {unread > 0 && (
-                <span className="absolute -top-1 -right-1 w-6 h-6 bg-[#C08B52] rounded-full flex items-center justify-center text-white text-xs font-bold border-2 border-white">
+                <span className="absolute -top-1 -right-1 w-6 h-6 bg-[#E8A13D] rounded-full flex items-center justify-center text-white text-xs font-bold border-2 border-white">
                   {unread}
                 </span>
               )}
@@ -270,7 +270,7 @@ export function ChatBox() {
                 className="absolute right-20 top-1/2 -translate-y-1/2 whitespace-nowrap bg-[#0F4C5C] text-white text-sm font-medium px-4 py-2 rounded-xl shadow-xl pointer-events-none"
               >
                 <div className="flex items-center gap-2">
-                  <Sparkles size={14} className="text-[#5E8FA3]" />
+                  <Sparkles size={14} className="text-[#0891B2]" />
                   Discutez avec notre assistant IA
                 </div>
                 <div className="absolute right-[-6px] top-1/2 -translate-y-1/2 w-3 h-3 bg-[#0F4C5C] rotate-45" />
@@ -293,10 +293,10 @@ export function ChatBox() {
           >
             {/* Header */}
             <div className="relative bg-gradient-to-br from-[#0F4C5C] via-[#0F4C5C] to-[#082030] px-5 py-4 flex items-center justify-between border-b border-white/10">
-              <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(94,143,163,0.3) 1px, transparent 0)', backgroundSize: '24px 24px' }} />
+              <div className="absolute inset-0 opacity-20 pointer-events-none" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(8,145,178,0.3) 1px, transparent 0)', backgroundSize: '24px 24px' }} />
               <div className="flex items-center gap-3 relative z-10">
                 <div className="relative">
-                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#5E8FA3] to-[#0F4C5C] flex items-center justify-center shadow-lg border border-white/20">
+                  <div className="w-11 h-11 rounded-2xl bg-gradient-to-br from-[#0891B2] to-[#0F4C5C] flex items-center justify-center shadow-lg border border-white/20">
                     <Bot size={22} className="text-white" />
                   </div>
                   <span className="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 rounded-full border-2 border-[#0F4C5C]" />
@@ -304,7 +304,7 @@ export function ChatBox() {
                 <div>
                   <div className="flex items-center gap-2">
                     <h3 className="text-white font-bold text-base font-display leading-tight">Assistant G-Stat Lab</h3>
-                    <Sparkles size={13} className="text-[#5E8FA3]" />
+                    <Sparkles size={13} className="text-[#0891B2]" />
                   </div>
                   <p className="text-white/55 text-xs">En ligne • Repond instantanement</p>
                 </div>
@@ -352,12 +352,12 @@ export function ChatBox() {
                   onChange={(e) => setInput(e.target.value)}
                   placeholder={leadState?.collecting ? 'Repondez ici...' : 'Posez votre question...'}
                   disabled={isTyping}
-                  className="flex-1 bg-white/8 text-white placeholder-white/35 text-sm rounded-xl px-4 py-3 border border-white/10 focus:border-[#5E8FA3]/50 focus:bg-white/12 outline-none transition-all disabled:opacity-50"
+                  className="flex-1 bg-white/8 text-white placeholder-white/35 text-sm rounded-xl px-4 py-3 border border-white/10 focus:border-[#0891B2]/50 focus:bg-white/12 outline-none transition-all disabled:opacity-50"
                 />
                 <button
                   type="submit"
                   disabled={!input.trim() || isTyping}
-                  className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#5E8FA3] to-[#0F4C5C] flex items-center justify-center text-white shadow-lg hover:shadow-[#5E8FA3]/30 transition-all disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
+                  className="w-11 h-11 rounded-xl bg-gradient-to-br from-[#0891B2] to-[#0F4C5C] flex items-center justify-center text-white shadow-lg hover:shadow-[#0891B2]/30 transition-all disabled:opacity-40 disabled:cursor-not-allowed flex-shrink-0"
                   aria-label="Envoyer"
                 >
                   {isTyping ? <Loader2 size={18} className="animate-spin" /> : <Send size={18} />}
@@ -386,7 +386,7 @@ function MessageBubble({ msg, onQuickReply }: { msg: ChatMessage; onQuickReply: 
         animate={{ opacity: 1, y: 0 }}
         className="flex items-start gap-2.5 justify-end"
       >
-        <div className="bg-gradient-to-br from-[#5E8FA3] to-[#0F4C5C] text-white rounded-2xl rounded-tr-md px-4 py-2.5 max-w-[80%] shadow-lg">
+        <div className="bg-gradient-to-br from-[#0891B2] to-[#0F4C5C] text-white rounded-2xl rounded-tr-md px-4 py-2.5 max-w-[80%] shadow-lg">
           <p className="text-sm leading-relaxed whitespace-pre-wrap">{msg.content}</p>
         </div>
         <div className="w-7 h-7 rounded-full bg-white/10 flex items-center justify-center flex-shrink-0 border border-white/15">
@@ -400,7 +400,7 @@ function MessageBubble({ msg, onQuickReply }: { msg: ChatMessage; onQuickReply: 
 
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-start gap-2.5">
-      <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#5E8FA3] to-[#0F4C5C] flex items-center justify-center flex-shrink-0 border border-white/15 shadow-md">
+      <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#0891B2] to-[#0F4C5C] flex items-center justify-center flex-shrink-0 border border-white/15 shadow-md">
         <Bot size={14} className="text-white" />
       </div>
       <div className="max-w-[85%] space-y-2">
@@ -421,7 +421,7 @@ function MessageBubble({ msg, onQuickReply }: { msg: ChatMessage; onQuickReply: 
               <Link
                 key={slug}
                 to={slug}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#5E8FA3] hover:text-[#5E8FA3]/80 bg-[#5E8FA3]/10 hover:bg-[#5E8FA3]/15 border border-[#5E8FA3]/20 rounded-lg px-3 py-1.5 w-fit transition-colors"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#0891B2] hover:text-[#0891B2]/80 bg-[#0891B2]/10 hover:bg-[#0891B2]/15 border border-[#0891B2]/20 rounded-lg px-3 py-1.5 w-fit transition-colors"
               >
                 {slug.startsWith('/offres') ? 'Voir les offres' : slug.includes('starlink') ? 'Details Starlink' : slug.includes('maintenance') ? 'Details maintenance' : slug.includes('informatique') ? 'Details informatique' : slug.includes('etudes') ? 'Details etudes' : slug.includes('innovation') ? 'Details innovation' : 'En savoir plus'}
                 <ArrowUpRight size={12} />
@@ -442,7 +442,7 @@ function MessageBubble({ msg, onQuickReply }: { msg: ChatMessage; onQuickReply: 
                   className={`text-xs font-semibold rounded-full px-3.5 py-1.5 border transition-all hover:scale-105 ${
                     isWhatsApp
                       ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/25'
-                      : 'bg-white/8 border-white/15 text-white/80 hover:bg-[#5E8FA3]/15 hover:border-[#5E8FA3]/40 hover:text-white'
+                      : 'bg-white/8 border-white/15 text-white/80 hover:bg-[#0891B2]/15 hover:border-[#0891B2]/40 hover:text-white'
                   }`}
                 >
                   {qr}
@@ -459,14 +459,14 @@ function MessageBubble({ msg, onQuickReply }: { msg: ChatMessage; onQuickReply: 
 function TypingIndicator() {
   return (
     <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="flex items-start gap-2.5">
-      <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#5E8FA3] to-[#0F4C5C] flex items-center justify-center flex-shrink-0 border border-white/15 shadow-md">
+      <div className="w-7 h-7 rounded-full bg-gradient-to-br from-[#0891B2] to-[#0F4C5C] flex items-center justify-center flex-shrink-0 border border-white/15 shadow-md">
         <Bot size={14} className="text-white" />
       </div>
       <div className="bg-white/8 border border-white/10 rounded-2xl rounded-tl-md px-4 py-3.5 shadow-sm">
         <div className="flex items-center gap-1">
-          <span className="w-1.5 h-1.5 rounded-full bg-[#5E8FA3] animate-bounce" style={{ animationDelay: '0ms' }} />
-          <span className="w-1.5 h-1.5 rounded-full bg-[#5E8FA3] animate-bounce" style={{ animationDelay: '150ms' }} />
-          <span className="w-1.5 h-1.5 rounded-full bg-[#5E8FA3] animate-bounce" style={{ animationDelay: '300ms' }} />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#0891B2] animate-bounce" style={{ animationDelay: '0ms' }} />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#0891B2] animate-bounce" style={{ animationDelay: '150ms' }} />
+          <span className="w-1.5 h-1.5 rounded-full bg-[#0891B2] animate-bounce" style={{ animationDelay: '300ms' }} />
         </div>
       </div>
     </motion.div>

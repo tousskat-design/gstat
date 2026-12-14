@@ -51,11 +51,11 @@ export function Navbar() {
             <div className="flex flex-col leading-none">
               <span
                 className="text-[17px] font-extrabold tracking-tight leading-none font-display"
-                style={{ background: 'linear-gradient(135deg, #0F4C5C, #5E8FA3)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
+                style={{ background: 'linear-gradient(135deg, #0F4C5C, #0891B2)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent' }}
               >
                 G-Stat Lab
               </span>
-              <span className="text-[10px] font-bold tracking-[0.18em] uppercase text-[#5E8FA3] mt-0.5">Systèmes de Décision</span>
+              <span className="text-[10px] font-bold tracking-[0.18em] uppercase text-[#0891B2] mt-0.5">Systèmes de Décision</span>
             </div>
           </Link>
 
@@ -72,7 +72,7 @@ export function Navbar() {
               >
                 {link.label}
                 <span
-                  className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-[2.5px] rounded-full bg-gradient-to-r from-[#5E8FA3] to-[#0F4C5C] transition-all duration-300 ${
+                  className={`absolute bottom-0 left-1/2 -translate-x-1/2 h-[2.5px] rounded-full bg-gradient-to-r from-[#0891B2] to-[#0F4C5C] transition-all duration-300 ${
                     isActive(link.path) ? 'w-5' : 'w-0 group-hover/nav:w-5'
                   }`}
                 />
@@ -83,7 +83,7 @@ export function Navbar() {
           <div className="hidden lg:flex items-center gap-3">
             <Link
               to="/contact"
-              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#0F4C5C] to-[#5E8FA3] hover:from-[#0c3d4a] hover:to-[#4A7A8C] text-white text-[13px] font-bold px-5 py-2.5 rounded-xl transition-all duration-300 shadow-lg hover:shadow-[#5E8FA3]/30 hover:scale-105 tracking-wide"
+              className="inline-flex items-center gap-2 bg-gradient-to-r from-[#0F4C5C] to-[#0891B2] hover:from-[#0c3d4a] hover:to-[#067A94] text-white text-[13px] font-bold px-5 py-2.5 rounded-xl transition-all duration-300 shadow-lg hover:shadow-[#0891B2]/30 hover:scale-105 tracking-wide"
             >
               Démarrer un projet
             </Link>
@@ -130,7 +130,7 @@ export function Navbar() {
                     to={link.path}
                     className={`flex items-center gap-3 py-3 px-4 rounded-xl font-semibold text-sm transition-all duration-200 ${
                       isActive(link.path)
-                        ? 'bg-gradient-to-r from-[#0F4C5C] to-[#5E8FA3] text-white shadow-md'
+                        ? 'bg-gradient-to-r from-[#0F4C5C] to-[#0891B2] text-white shadow-md'
                         : 'text-slate-700 hover:bg-slate-50 hover:text-[#0F4C5C]'
                     }`}
                   >
@@ -144,7 +144,7 @@ export function Navbar() {
               <div className="pt-3">
                 <Link
                   to="/contact"
-                  className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-[#C08B52] to-[#C98B8B] text-white font-bold py-3.5 rounded-xl shadow-lg text-sm tracking-wide"
+                  className="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-[#E8A13D] to-[#E86A5C] text-white font-bold py-3.5 rounded-xl shadow-lg text-sm tracking-wide"
                 >
                   Démarrer un projet
                 </Link>

@@ -3,32 +3,32 @@
 ## Product intent & audience
 
 - Vite + React webapp, production-quality, multi-page marketing/product site with a chat feature (online status indicator present).
-- User cares about visual comfort; audience likely general public.
+- French-speaking user; UI copy in French. General public audience.
 
 ## Brand personality & voice
 
-- Elegant, professional, soothing — "doux mais élégant" over flashy/trendy.
-- French-speaking user; UI copy appears to be in French.
+- Evolving: user rejected the earlier muted/soft palette as "flou/terne" and explicitly asked for **attractive, eye-catching colors**. Personality now leans vibrant and dynamic while staying harmonious — no longer "doux mais élégant".
 
 ## Visual design & UX direction
 
-- Established palette (replacing earlier saturated cyan/orange/fuchsia/neon-green):
-  - Bleu acier apaisé (soft steel blue) — primary, was electric cyan
-  - Bronze sable (sandy bronze) — accent, was vivid orange
-  - Rose poudré (powdered pink) — secondary accent, was fuchsia
-  - Vert sauge (sage green) — tertiary, was neon green
-- Gradients (text, buttons, badges, light glows) use these muted tones.
-- Prefer muted/desaturated colors and gradients; avoid highly saturated Tailwind defaults (emerald, orange, red gradients were also softened).
-- Exception kept deliberately: small green dot for chat "online" status — universal visual code, do not recolor.
+- Current palette (replacing the muted steel blue/bronze/powder pink/sage set):
+  - **Bleu océan** (deep cyan) — primary
+  - **Ambre doré** — accents, key figures/stats
+  - **Corail chaleureux** — energy touches on buttons and titles
+  - **Vert émeraude** — maintenance sections and forms
+- Gradients (text, buttons, badges, light glows) use these vivid tones.
+- Avoid muted/desaturated colors — user perceives them as dull. Prefer vivid but harmonious combinations.
+- Small green dot for chat "online" status retained (universal visual code).
 
 ## Decisions, constraints & rationale
 
-- Global color replacement was applied across ~all component files (colors were hardcoded, no central theme token). If adding new components, use the muted palette above, not Tailwind default saturated colors.
+- Colors are hardcoded across component files (no central theme token); palette changes require sweeping replacements across ~all components. New components should use the current vivid palette, not the old muted one.
 - No extra UI/icon packages installed; lucide-react for icons per `.bolt/prompt`.
-- Build verified passing after the palette refactor.
+- Build verified passing after both palette refactors.
 
 ## Open questions & assumptions
 
-- Whether user wants a design-token/theme centralization (colors are currently scattered in files) — not yet requested.
-- Dark vs light background usage not yet confirmed; palette chosen works in the existing theme.
+- Whether the user wants this exact vivid palette confirmed or further iteration (they reacted negatively to the previous one, so seek feedback).
+- Design-token centralization not requested; colors remain scattered.
+- Dark vs light background usage not confirmed; current palette works in the existing theme.
 - Exact final hex values not pinned in memory; match existing files when extending the palette.
