@@ -22,7 +22,7 @@ const projects = [
     metrics: [{ label: 'Temps de reporting', value: '24h' }, { label: 'Structures', value: '300+' }, { label: 'Utilisateurs', value: '500+' }],
     technologies: ['DHIS2', 'Power BI', 'PostgreSQL', 'Python'],
     image: 'https://images.pexels.com/photos/3825573/pexels-photo-3825573.jpeg?auto=compress&cs=tinysrgb&w=800',
-    accent: '#EF476F',
+    accent: '#C98B8B',
     featured: true,
   },
   {
@@ -35,7 +35,7 @@ const projects = [
     metrics: [{ label: 'Économies', value: '1.7M$' }, { label: 'Ruptures', value: '-85%' }, { label: 'Précision', value: '96%' }],
     technologies: ['SQL Server', 'Tableau', 'Intégration API', 'Modèles ML'],
     image: 'https://images.pexels.com/photos/1427541/pexels-photo-1427541.jpeg?auto=compress&cs=tinysrgb&w=800',
-    accent: '#F77F00',
+    accent: '#C08B52',
     featured: true,
   },
   {
@@ -48,7 +48,7 @@ const projects = [
     metrics: [{ label: 'Réduction abandon', value: '-37%' }, { label: 'Écoles', value: '500' }, { label: 'Précision prédiction', value: '89%' }],
     technologies: ['Python', 'Scikit-learn', 'Django', 'React'],
     image: 'https://images.pexels.com/photos/256395/pexels-photo-256395.jpeg?auto=compress&cs=tinysrgb&w=800',
-    accent: '#00B4D8',
+    accent: '#5E8FA3',
     featured: true,
   },
   {
@@ -61,7 +61,7 @@ const projects = [
     metrics: [{ label: 'Pays', value: '8' }, { label: 'Projets', value: '45' }, { label: 'Qualité données', value: '97%' }],
     technologies: ['KoboToolbox', 'Power BI', 'Azure', 'R'],
     image: 'https://images.pexels.com/photos/2132250/pexels-photo-2132250.jpeg?auto=compress&cs=tinysrgb&w=800',
-    accent: '#10b981',
+    accent: '#6B9E8F',
     featured: false,
   },
   {
@@ -74,7 +74,7 @@ const projects = [
     metrics: [{ label: 'Temps réponse', value: '-94%' }, { label: 'Localités', value: '120' }, { label: 'Bénéficiaires suivis', value: '250K' }],
     technologies: ['ODK', 'Firebase', 'Mapbox', 'Vue.js'],
     image: 'https://images.pexels.com/photos/5427868/pexels-photo-5427868.jpeg?auto=compress&cs=tinysrgb&w=800',
-    accent: '#F77F00',
+    accent: '#C08B52',
     featured: false,
   },
   {
@@ -87,7 +87,7 @@ const projects = [
     metrics: [{ label: 'Réduction défaut', value: '-40%' }, { label: 'Temps approbation', value: '4h' }, { label: 'Taille portefeuille', value: '12M$' }],
     technologies: ['PostgreSQL', 'Metabase', 'Python', 'API'],
     image: 'https://images.pexels.com/photos/164501/pexels-photo-164501.jpeg?auto=compress&cs=tinysrgb&w=800',
-    accent: '#EF476F',
+    accent: '#C98B8B',
     featured: false,
   },
 ];
@@ -113,7 +113,7 @@ export function Projects() {
         title={
           <>
             Vrais problèmes.{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B4D8] via-[#F77F00] to-[#EF476F] animate-gradient">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5E8FA3] via-[#C08B52] to-[#C98B8B] animate-gradient">
               Vrais résultats.
             </span>
           </>
@@ -123,7 +123,7 @@ export function Projects() {
       />
 
       <section className="section-padding bg-white relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#00B4D8]/3 rounded-full filter blur-[100px] pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-[#5E8FA3]/3 rounded-full filter blur-[100px] pointer-events-none" />
 
         <div className="container-custom relative z-10">
           <div className="flex flex-wrap justify-center gap-2.5 mb-14">
@@ -133,8 +133,8 @@ export function Projects() {
                 onClick={() => setFilter(ind)}
                 className={`px-5 py-2.5 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 ${
                   filter === ind
-                    ? 'bg-gradient-to-r from-[#0F4C5C] to-[#00B4D8] text-white shadow-lg shadow-[#00B4D8]/25 scale-105'
-                    : 'bg-white text-slate-600 border-2 border-slate-200 hover:border-[#00B4D8]/40 hover:text-[#0F4C5C] hover:scale-105'
+                    ? 'bg-gradient-to-r from-[#0F4C5C] to-[#5E8FA3] text-white shadow-lg shadow-[#5E8FA3]/25 scale-105'
+                    : 'bg-white text-slate-600 border-2 border-slate-200 hover:border-[#5E8FA3]/40 hover:text-[#0F4C5C] hover:scale-105'
                 }`}
               >
                 {ind === 'all' ? 'Tous les Projets' : ind}
@@ -176,7 +176,7 @@ export function Projects() {
                     </div>
                     {project.featured && (
                       <div className="absolute top-4 right-4">
-                        <span className="bg-[#F77F00] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
+                        <span className="bg-[#C08B52] text-white text-xs font-bold px-3 py-1.5 rounded-full shadow-lg">
                           Featured
                         </span>
                       </div>
@@ -229,9 +229,9 @@ export function Projects() {
 
       <section className="section-padding bg-[#030f12] text-white relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-0 left-1/3 w-96 h-96 bg-[#00B4D8] rounded-full filter blur-[150px] opacity-8 animate-blob" />
-          <div className="absolute bottom-0 right-1/3 w-80 h-80 bg-[#F77F00] rounded-full filter blur-[120px] opacity-6 animate-blob animation-delay-2000" />
-          <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(0,180,216,0.06) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
+          <div className="absolute top-0 left-1/3 w-96 h-96 bg-[#5E8FA3] rounded-full filter blur-[150px] opacity-8 animate-blob" />
+          <div className="absolute bottom-0 right-1/3 w-80 h-80 bg-[#C08B52] rounded-full filter blur-[120px] opacity-6 animate-blob animation-delay-2000" />
+          <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(94,143,163,0.06) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
         </div>
 
         <div className="container-custom relative z-10">
@@ -243,7 +243,7 @@ export function Projects() {
           >
             <h2 className="text-4xl md:text-5xl font-extrabold font-display">
               Métriques d&apos;impact{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B4D8] to-[#F77F00]">communes</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5E8FA3] to-[#C08B52]">communes</span>
             </h2>
           </motion.div>
 
@@ -255,10 +255,10 @@ export function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="text-center p-8 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm hover:border-[#00B4D8]/30 hover:bg-white/8 transition-all duration-300 group"
+                className="text-center p-8 rounded-2xl border border-white/8 bg-white/4 backdrop-blur-sm hover:border-[#5E8FA3]/30 hover:bg-white/8 transition-all duration-300 group"
               >
-                <stat.icon size={28} className="text-[#00B4D8] mx-auto mb-3 group-hover:scale-110 transition-transform" />
-                <div className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#F77F00] to-[#EF476F] mb-2">{stat.value}</div>
+                <stat.icon size={28} className="text-[#5E8FA3] mx-auto mb-3 group-hover:scale-110 transition-transform" />
+                <div className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-[#C08B52] to-[#C98B8B] mb-2">{stat.value}</div>
                 <div className="text-white/65 text-sm font-medium">{stat.label}</div>
               </motion.div>
             ))}

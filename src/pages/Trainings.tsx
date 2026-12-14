@@ -11,9 +11,9 @@ const heroSlides = [
 ];
 
 const levelColors: Record<string, { bg: string; text: string; label: string }> = {
-  beginner: { bg: '#10b98115', text: '#10b981', label: 'Débutant' },
-  intermediate: { bg: '#F77F0015', text: '#F77F00', label: 'Intermédiaire' },
-  advanced: { bg: '#EF476F15', text: '#EF476F', label: 'Avancé' },
+  beginner: { bg: '#6B9E8F15', text: '#6B9E8F', label: 'Débutant' },
+  intermediate: { bg: '#C08B5215', text: '#C08B52', label: 'Intermédiaire' },
+  advanced: { bg: '#C98B8B15', text: '#C98B8B', label: 'Avancé' },
 };
 
 const trainings = [
@@ -25,7 +25,7 @@ const trainings = [
     description: 'Maîtrisez les tableaux croisés dynamiques, formules avancées, validation de données et création de tableaux de bord.',
     objectives: ["Construire des tableaux de bord dynamiques avec TCD", "Utiliser les formules avancées (INDEX-EQUIV)", "Automatiser les rapports avec les macros", "Créer des visualisations professionnelles"],
     outcomes: ["Réduire le temps de reporting de 70%", "Tableaux de bord mensuels automatisés", "Éliminer les erreurs de saisie manuelle"],
-    accent: '#10b981',
+    accent: '#6B9E8F',
     image: 'https://images.pexels.com/photos/590022/pexels-photo-590022.jpeg?auto=compress&cs=tinysrgb&w=800',
     nextSession: '2026-04-15',
   },
@@ -37,7 +37,7 @@ const trainings = [
     description: 'Formation Power BI complète : modélisation de données, DAX, meilleures pratiques de visualisation et déploiement.',
     objectives: ['Se connecter à de multiples sources de données', 'Concevoir des modèles de données en étoile', 'Rédiger des mesures DAX', 'Publier et partager des rapports en toute sécurité'],
     outcomes: ['Construire des tableaux de bord de département', 'Automatiser le reporting KPI', 'Activer le self-service analytics'],
-    accent: '#F77F00',
+    accent: '#C08B52',
     image: 'https://images.pexels.com/photos/669615/pexels-photo-669615.jpeg?auto=compress&cs=tinysrgb&w=800',
     nextSession: '2026-04-22',
   },
@@ -49,7 +49,7 @@ const trainings = [
     description: 'Formation Python pratique axée sur la manipulation, l\'analyse et la visualisation de données avec pandas et matplotlib.',
     objectives: ['Maîtriser pandas pour la manipulation de données', 'Nettoyer et transformer des datasets complexes', 'Effectuer des analyses statistiques', 'Automatiser des tâches répétitives'],
     outcomes: ['Automatiser les flux de nettoyage de données', 'Analyser des datasets de millions de lignes', 'Générer des rapports automatisés'],
-    accent: '#00B4D8',
+    accent: '#5E8FA3',
     image: 'https://images.pexels.com/photos/1181671/pexels-photo-1181671.jpeg?auto=compress&cs=tinysrgb&w=800',
   },
   {
@@ -60,7 +60,7 @@ const trainings = [
     description: "Concevez et implémentez des cadres S&E robustes, sélection d'indicateurs, assurance qualité et digitalisation MEAL.",
     objectives: ['Concevoir une théorie du changement et des cadres logiques', "Sélectionner des indicateurs SMART", 'Construire des outils de collecte de données', 'Implémenter des protocoles de qualité des données'],
     outcomes: ['Concevoir des cadres MEAL complets', 'Construire des systèmes de collecte digitaux', 'Implémenter des protocoles QA'],
-    accent: '#EF476F',
+    accent: '#C98B8B',
     image: 'https://images.pexels.com/photos/3183150/pexels-photo-3183150.jpeg?auto=compress&cs=tinysrgb&w=800',
     nextSession: '2026-05-10',
   },
@@ -72,7 +72,7 @@ const trainings = [
     description: 'Créez des formulaires de collecte mobile, déployez-les aux équipes terrain et analysez les résultats dans KoboToolbox.',
     objectives: ['Concevoir des formulaires d\'enquête avec logique', 'Déployer sur appareils mobiles', 'Collecter des données GPS et photos', 'Construire des tableaux de bord de base'],
     outcomes: ['Remplacer les formulaires papier', 'Visibilité des données en temps réel', 'Réduire le temps de saisie à zéro'],
-    accent: '#10b981',
+    accent: '#6B9E8F',
     image: 'https://images.pexels.com/photos/1181406/pexels-photo-1181406.jpeg?auto=compress&cs=tinysrgb&w=800',
   },
   {
@@ -83,7 +83,7 @@ const trainings = [
     description: 'Formation complète sur Word, Excel, PowerPoint et Outlook pour la productivité professionnelle.',
     objectives: ['Créer des documents professionnels dans Word', 'Construire des tableurs et graphiques dans Excel', 'Concevoir des présentations convaincantes', 'Gérer efficacement emails et calendrier'],
     outcomes: ['Création de documents professionnels', 'Organisation efficace des données', 'Présentations soignées'],
-    accent: '#F77F00',
+    accent: '#C08B52',
     image: 'https://images.pexels.com/photos/3184360/pexels-photo-3184360.jpeg?auto=compress&cs=tinysrgb&w=800',
     nextSession: '2026-04-28',
   },
@@ -95,7 +95,7 @@ const trainings = [
     description: "Formation IA pratique : utilisez ChatGPT et d'autres outils IA pour booster productivité et qualité du travail.",
     objectives: ['Rédiger des prompts efficaces', 'Générer et affiner du contenu', "Analyser des données avec l'assistance IA", 'Automatiser les tâches routinières'],
     outcomes: ['Rédiger des rapports 3x plus vite', 'Générer des résumés de données instantanément', 'Brainstormer des solutions efficacement'],
-    accent: '#00B4D8',
+    accent: '#5E8FA3',
     image: 'https://images.pexels.com/photos/8438918/pexels-photo-8438918.jpeg?auto=compress&cs=tinysrgb&w=800',
     nextSession: '2026-04-12',
   },
@@ -107,7 +107,7 @@ const trainings = [
     description: "Utilisez l'IA et le machine learning pour extraire des insights, prédire des tendances et automatiser l'analyse.",
     objectives: ['Appliquer le ML aux problèmes métier', 'Construire des modèles prédictifs', 'Utiliser les plateformes AutoML', "Interpréter les résultats IA"],
     outcomes: ['Prédire les tendances et résultats', 'Automatiser la détection de patterns', 'Construire des systèmes de recommandation'],
-    accent: '#EF476F',
+    accent: '#C98B8B',
     image: 'https://images.pexels.com/photos/3861969/pexels-photo-3861969.jpeg?auto=compress&cs=tinysrgb&w=800',
   },
 ];
@@ -131,7 +131,7 @@ export function Trainings() {
         title={
           <>
             Bâtir la capacité.{' '}
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B4D8] via-[#F77F00] to-[#EF476F] animate-gradient">
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5E8FA3] via-[#C08B52] to-[#C98B8B] animate-gradient">
               Pas la dépendance.
             </span>
           </>
@@ -141,7 +141,7 @@ export function Trainings() {
       />
 
       <section className="section-padding bg-white relative overflow-hidden">
-        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#00B4D8]/3 rounded-full filter blur-[100px] pointer-events-none" />
+        <div className="absolute top-0 left-0 w-[500px] h-[500px] bg-[#5E8FA3]/3 rounded-full filter blur-[100px] pointer-events-none" />
 
         <div className="container-custom relative z-10">
           <div className="flex flex-wrap justify-center gap-2.5 mb-14">
@@ -153,8 +153,8 @@ export function Trainings() {
                   onClick={() => setFilter(cat.value)}
                   className={`inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-bold tracking-wide transition-all duration-300 ${
                     filter === cat.value
-                      ? 'bg-gradient-to-r from-[#0F4C5C] to-[#00B4D8] text-white shadow-lg shadow-[#00B4D8]/25 scale-105'
-                      : 'bg-white text-slate-600 border-2 border-slate-200 hover:border-[#00B4D8]/40 hover:text-[#0F4C5C] hover:scale-105'
+                      ? 'bg-gradient-to-r from-[#0F4C5C] to-[#5E8FA3] text-white shadow-lg shadow-[#5E8FA3]/25 scale-105'
+                      : 'bg-white text-slate-600 border-2 border-slate-200 hover:border-[#5E8FA3]/40 hover:text-[#0F4C5C] hover:scale-105'
                   }`}
                 >
                   <Icon size={15} />
@@ -263,9 +263,9 @@ export function Trainings() {
 
       <section className="section-padding bg-[#030f12] text-white relative overflow-hidden">
         <div className="absolute inset-0 pointer-events-none overflow-hidden">
-          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#00B4D8] rounded-full filter blur-[150px] opacity-8 animate-blob" />
-          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#F77F00] rounded-full filter blur-[120px] opacity-6 animate-blob animation-delay-2000" />
-          <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(0,180,216,0.06) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
+          <div className="absolute top-0 left-1/4 w-96 h-96 bg-[#5E8FA3] rounded-full filter blur-[150px] opacity-8 animate-blob" />
+          <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-[#C08B52] rounded-full filter blur-[120px] opacity-6 animate-blob animation-delay-2000" />
+          <div className="absolute inset-0" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(94,143,163,0.06) 1px, transparent 0)', backgroundSize: '40px 40px' }} />
         </div>
 
         <div className="container-custom relative z-10">
@@ -277,18 +277,18 @@ export function Trainings() {
           >
             <h2 className="text-4xl md:text-5xl font-extrabold font-display">
               Notre approche{' '}
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#00B4D8] to-[#F77F00]">pédagogique</span>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#5E8FA3] to-[#C08B52]">pédagogique</span>
             </h2>
           </motion.div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
             {[
-              { icon: BookOpen, title: 'Pratique, pas théorique', desc: 'Chaque formation est à 70% de pratique avec de vrais datasets et scénarios.', color: '#00B4D8' },
-              { icon: Award, title: 'Compétences opérationnelles', desc: "Apprenez ce que vous utiliserez lundi, pas des concepts académiques.", color: '#F77F00' },
-              { icon: Users, title: 'Petites cohortes', desc: 'Maximum 15 participants par session pour une attention personnalisée.', color: '#EF476F' },
-              { icon: CheckCircle2, title: 'Support post-formation', desc: "30 jours de support email pour aider à appliquer ce que vous avez appris.", color: '#10b981' },
-              { icon: Cpu, title: 'Curriculum personnalisé', desc: "Nous adaptons le contenu aux outils et données réels de votre organisation.", color: '#00B4D8' },
-              { icon: Award, title: 'Certification', desc: 'Recevez une certification reconnue à la réussite de la formation.', color: '#F77F00' },
+              { icon: BookOpen, title: 'Pratique, pas théorique', desc: 'Chaque formation est à 70% de pratique avec de vrais datasets et scénarios.', color: '#5E8FA3' },
+              { icon: Award, title: 'Compétences opérationnelles', desc: "Apprenez ce que vous utiliserez lundi, pas des concepts académiques.", color: '#C08B52' },
+              { icon: Users, title: 'Petites cohortes', desc: 'Maximum 15 participants par session pour une attention personnalisée.', color: '#C98B8B' },
+              { icon: CheckCircle2, title: 'Support post-formation', desc: "30 jours de support email pour aider à appliquer ce que vous avez appris.", color: '#6B9E8F' },
+              { icon: Cpu, title: 'Curriculum personnalisé', desc: "Nous adaptons le contenu aux outils et données réels de votre organisation.", color: '#5E8FA3' },
+              { icon: Award, title: 'Certification', desc: 'Recevez une certification reconnue à la réussite de la formation.', color: '#C08B52' },
             ].map((item, i) => (
               <motion.div
                 key={i}
@@ -330,9 +330,9 @@ export function Trainings() {
               <h3 className="text-2xl font-extrabold text-white mb-8 font-display">Packages Corporate</h3>
               <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                 {[
-                  { size: '5–10 personnes', discount: '10% de remise', color: '#00B4D8' },
-                  { size: '11–20 personnes', discount: '20% de remise', color: '#F77F00' },
-                  { size: '21+ personnes', discount: 'Tarif sur mesure', color: '#EF476F' },
+                  { size: '5–10 personnes', discount: '10% de remise', color: '#5E8FA3' },
+                  { size: '11–20 personnes', discount: '20% de remise', color: '#C08B52' },
+                  { size: '21+ personnes', discount: 'Tarif sur mesure', color: '#C98B8B' },
                 ].map((pkg, i) => (
                   <div
                     key={i}
